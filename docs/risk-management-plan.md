@@ -47,6 +47,7 @@ The scales and the acceptability matrix are in the [risk table](generated/risks.
 
 These rules also apply:
 
+- Severity describes the worst credible outcome of the stated harm. A stroke can be fatal, so it is S5.
 - Each risk has at least one control, even if the initial risk is acceptable. Risks are reduced as far as possible without an adverse effect on the benefit-risk ratio (Regulation (EU) 2017/745, Annex I, section 2).
 - Controls follow the priority order of clause 7.1: inherently safe design, protective measures, and information for safety. Information alone does not make an unacceptable risk acceptable.
 - For a software cause, the initial estimate assumes that the software failure occurs. The probability then covers only the events between the failure and the harm.

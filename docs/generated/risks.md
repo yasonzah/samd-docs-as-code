@@ -8,21 +8,21 @@ This page records risk analysis, evaluation, and control (ISO 14971, clauses 5 t
 
 | ID | Hazard | Sequence of events | Hazardous situation | Harm |
 | --- | --- | --- | --- | --- |
-| RISK-001 | Incorrect output (missing flag) | The flagging service stops. New readings above the limit create no flag. | The clinician assumes that blood pressure is controlled. | Stroke after delayed change of therapy |
-| RISK-002 | Incorrect data (wrong unit) | The patient enters a value in kPa. The software treats it as mmHg. | The clinician sees a value that is far too low. | Stroke after delayed change of therapy |
+| RISK-001 | Incorrect output (missing flag) | The flagging service stops. New readings above the limit create no flag. | The clinician assumes that blood pressure is controlled. | Stroke, possibly fatal, after delayed change of therapy |
+| RISK-002 | Incorrect data (wrong unit) | The patient enters a value in kPa. The software treats it as mmHg. | The clinician sees a value that is far too low. | Stroke, possibly fatal, after delayed change of therapy |
 | RISK-003 | Incorrect data (wrong patient) | The software stores a reading under the identifier of another patient. | The clinician changes therapy on the basis of data from another patient. | Fall with fracture caused by hypotension after unnecessary medication |
-| RISK-004 | Reasonably foreseeable misuse (use in an emergency) | The patient has acute symptoms, enters a reading, and waits for a reply. | Emergency care starts late. | Permanent impairment after stroke |
-| RISK-005 | Incorrect configuration (no limit set) | The clinician sets no limit. The software compares readings with an empty value. | High readings create no flag. | Stroke after delayed change of therapy |
+| RISK-004 | Reasonably foreseeable misuse (use in an emergency) | The patient has acute symptoms, enters a reading, and waits for a reply. | Emergency care starts late. | Stroke, possibly fatal, after late emergency care |
+| RISK-005 | Incorrect configuration (no limit set) | The clinician sets no limit. The software compares readings with an empty value. | High readings create no flag. | Stroke, possibly fatal, after delayed change of therapy |
 
 ## Risk evaluation and control
 
 | ID | Initial risk | Controls | Residual risk |
 | --- | --- | --- | --- |
-| RISK-001 | S4 P3, unacceptable | SRS-008 (protective), SRS-013 (protective) | S4 P1, acceptable |
-| RISK-002 | S4 P2, unacceptable | SRS-003 (inherent), SRS-002 (protective) | S4 P1, acceptable |
+| RISK-001 | S5 P3, unacceptable | SRS-008 (protective), SRS-013 (protective) | S5 P1, acceptable |
+| RISK-002 | S5 P2, unacceptable | SRS-003 (inherent), SRS-002 (protective) | S5 P1, acceptable |
 | RISK-003 | S3 P3, unacceptable | SRS-004 (inherent), SRS-009 (protective) | S3 P1, acceptable |
-| RISK-004 | S4 P2, unacceptable | SRS-012 (protective), SRS-010 (information) | S4 P1, acceptable |
-| RISK-005 | S4 P3, unacceptable | SRS-007 (inherent) | S4 P1, acceptable |
+| RISK-004 | S5 P2, unacceptable | SRS-012 (protective), SRS-010 (information) | S5 P1, acceptable |
+| RISK-005 | S5 P3, unacceptable | SRS-007 (inherent) | S5 P1, acceptable |
 
 ## Severity scale
 
