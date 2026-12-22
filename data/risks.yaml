@@ -26,13 +26,13 @@
   hazard: Incorrect data (wrong patient)
   sequence: The software stores a reading under the identifier of another patient.
   hazardous_situation: The clinician changes therapy on the basis of data from another patient.
-  harm: Fall with fracture caused by hypotension after unnecessary medication
+  harm: Fall with hip fracture and permanent loss of mobility, caused by hypotension after unnecessary medication
   software_item: ITEM-002
-  initial: {severity: 3, probability: 3}
+  initial: {severity: 4, probability: 3}
   controls:
     - {type: inherent, requirement: SRS-004}
     - {type: protective, requirement: SRS-009}
-  residual: {severity: 3, probability: 1}
+  residual: {severity: 4, probability: 1}
 - id: RISK-004
   hazard: Reasonably foreseeable misuse (use in an emergency)
   sequence: The patient has acute symptoms, enters a reading, and waits for a reply.
