@@ -41,7 +41,8 @@ def read_yaml(path):
 def load(root=ROOT):
     data = {name: read_yaml(root / "data" / f"{name}.yaml") for name in RECORDS}
     data["policy"] = read_yaml(root / "data" / "policy.yaml")
-    data["plan"] = (root / "docs" / "development-plan.md").read_text("utf-8")
+    data["plans"] = {name: (root / "docs" / name).read_text("utf-8")
+                     for name in data["policy"]["plans"]}
     data["openapi"] = read_yaml(root / "openapi" / "openapi.yaml")
     return data
 
@@ -116,12 +117,18 @@ def architecture_errors(data, ids):
 
 def plan_errors(data):
     errors = []
-    plan = sections(data["plan"])
-    for clause, title in data["policy"]["plan_sections"].items():
-        if not plan.get(title):
-            errors.append(f"[plan] section \"{title}\" (clause {clause}) is missing or empty")
-    if PLACEHOLDER.search(data["plan"]):
-        errors.append("[placeholder] docs/development-plan.md still contains placeholder text")
+    for name, rule in data["policy"]["plans"].items():
+        # A comment with guidance does not count as content.
+        text = re.sub(r"<!--.*?-->", "", data["plans"][name], flags=re.DOTALL)
+        plan = sections(text)
+        for clause, title in rule["sections"].items():
+            where = f"docs/{name}: section \"{title}\" ({rule['standard']}, {clause})"
+            if not plan.get(title):
+                errors.append(f"[plan] {where} is missing or empty")
+            elif PLACEHOLDER.search(plan[title]):
+                errors.append(f"[placeholder] {where} is not finished")
+        if PLACEHOLDER.search(text.split("\n## ")[0]):
+            errors.append(f"[placeholder] docs/{name}: the introduction is not finished")
     return errors
 
 
