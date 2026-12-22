@@ -1,0 +1,26 @@
+# Software of unknown provenance (IEC 62304, clauses 5.3.3, 5.3.4, and 8.1.2).
+# The products are real, but their selection for CuffNote is an example.
+- id: SOUP-001
+  name: React Native
+  manufacturer: Meta Platforms and contributors
+  version: 0.89.1
+  requirements: Shows the entry screens and blocks input while a confirmation is open.
+  environment: A supported version of iOS or Android.
+- id: SOUP-002
+  name: FastAPI
+  manufacturer: Sebastián Ramírez and contributors
+  version: 0.168.4
+  requirements: Rejects requests that do not match the API description.
+  environment: A supported version of Python.
+- id: SOUP-003
+  name: PostgreSQL
+  manufacturer: PostgreSQL Global Development Group
+  version: "18.7"
+  requirements: Stores a reading and its queue entry in one transaction.
+  environment: A supported 64-bit Linux distribution.
+- id: SOUP-004
+  name: Keycloak
+  manufacturer: Keycloak project
+  version: 26.8.4
+  requirements: Issues access tokens that contain the patient identifier or the clinician identifier.
+  environment: A supported Java runtime and a PostgreSQL database.

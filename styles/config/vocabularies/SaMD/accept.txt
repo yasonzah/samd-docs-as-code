@@ -14,3 +14,13 @@ GitHub
 Zensical
 Vale
 II[ab]
+SOUP
+PostgreSQL
+FastAPI
+Keycloak
+Meta
+Sebastián
+Ramírez
+iOS
+HTTPS
+Git

@@ -6,11 +6,19 @@ theme:
   font: false
 nav:
   - Overview: index.md
+  - Development plan: development-plan.md
   - Software requirements: generated/srs.md
+  - Software architecture: generated/architecture.md
   - Risk table: generated/risks.md
   - Traceability matrix: generated/traceability.md
   - API reference: api/index.md
   - Automated checks: checks.md
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 validation:
   links:
     anchors: warn

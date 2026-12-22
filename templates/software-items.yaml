@@ -1,0 +1,10 @@
+# Software item template (IEC 62304, clause 5.3). Copy the entry into data/software-items.yaml.
+- id: ITEM-000
+  name: TODO short name
+  purpose: TODO what the item is responsible for
+  safety_class: C                 # Not above the class of the software system.
+  implements: [SRS-000]           # At least one software requirement.
+  interfaces:                     # Optional. Omit if the item calls no other item.
+    - {to: ITEM-000, description: TODO protocol and data}
+  soup: [SOUP-000]                # Optional.
+  segregation: TODO how the item is separated from others   # Mandatory below the system class.

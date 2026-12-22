@@ -115,6 +115,24 @@ paths:
                   $ref: '#/components/schemas/Flag'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /flagging-status:
+    get:
+      operationId: getFlaggingStatus
+      tags: [Flags]
+      summary: Get the status of the flagging service
+      description: >-
+        Returns the time of the last heartbeat. The clinician portal shows a warning
+        if the heartbeat is older than 5 minutes.
+      x-requirements: [SRS-008]
+      responses:
+        '200':
+          description: The time of the last heartbeat.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlaggingStatus'
+        '403':
+          $ref: '#/components/responses/Forbidden'
 components:
   securitySchemes:
     bearerAuth:
@@ -191,6 +209,14 @@ components:
           type: string
           format: date-time
           description: Time when the software created the flag.
+    FlaggingStatus:
+      type: object
+      required: [lastHeartbeatAt]
+      properties:
+        lastHeartbeatAt:
+          type: string
+          format: date-time
+          description: Time of the last heartbeat of the flagging service.
     Error:
       type: object
       required: [message]
@@ -213,7 +239,7 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
     Forbidden:
-      description: The caller is neither the patient nor an assigned clinician.
+      description: The caller has no permission for the requested data.
       content:
         application/json:
           schema:

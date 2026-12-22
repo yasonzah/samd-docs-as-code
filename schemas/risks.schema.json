@@ -39,7 +39,7 @@
       },
       "software_item": {
         "type": "string",
-        "minLength": 3
+        "pattern": "^ITEM-[0-9]{3}$"
       },
       "initial": {
         "type": "object",

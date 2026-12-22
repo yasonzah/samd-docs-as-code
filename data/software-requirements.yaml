@@ -33,7 +33,7 @@
   risk_control: true
 - id: SRS-008
   type: alarm
-  text: The software shall show the clinician a warning if the flagging service has processed no data for 5 minutes.
+  text: The software shall show the clinician a warning if the flagging service has recorded no heartbeat for 5 minutes.
   traces_to: [SYS-003]
   risk_control: true
 - id: SRS-009

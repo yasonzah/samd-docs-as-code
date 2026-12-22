@@ -1,0 +1,7 @@
+# SOUP template (IEC 62304, clauses 5.3.3, 5.3.4, and 8.1.2). Copy the entry into data/soup.yaml.
+- id: SOUP-000
+  name: TODO title
+  manufacturer: TODO manufacturer
+  version: TODO exact version     # A range or "latest" does not identify the item.
+  requirements: TODO functional and performance requirements for the intended use
+  environment: TODO hardware and software that the item needs
