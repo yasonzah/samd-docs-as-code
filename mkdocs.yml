@@ -9,6 +9,7 @@ nav:
   - Development plan: development-plan.md
   - Software requirements: generated/srs.md
   - Software architecture: generated/architecture.md
+  - Risk management plan: risk-management-plan.md
   - Risk table: generated/risks.md
   - Traceability matrix: generated/traceability.md
   - API reference: api/index.md

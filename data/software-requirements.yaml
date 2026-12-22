@@ -55,3 +55,8 @@
   text: The software shall show the emergency statement and block further entries until the patient confirms it if systolic pressure is 180 mmHg or higher or diastolic pressure is 120 mmHg or higher.
   traces_to: [SYS-005]
   risk_control: true
+- id: SRS-013
+  type: functional
+  text: The software shall compare each reading that was stored while the flagging service was stopped with the limit for that patient within 5 minutes of the restart of the service.
+  traces_to: [SYS-003]
+  risk_control: true

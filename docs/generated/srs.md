@@ -30,3 +30,4 @@ This page lists the software requirements of CuffNote (IEC 62304, clause 5.2). S
 | SRS-010 | user-interface | The software shall show the statement "Not for emergencies. Call your local emergency number." on each screen where the patient enters a reading. | SYS-005 | Yes |
 | SRS-011 | user-interface | The software shall show an error message that names the rejected field and its permitted range if it rejects a reading. | SYS-001 | No |
 | SRS-012 | alarm | The software shall show the emergency statement and block further entries until the patient confirms it if systolic pressure is 180 mmHg or higher or diastolic pressure is 120 mmHg or higher. | SYS-005 | Yes |
+| SRS-013 | functional | The software shall compare each reading that was stored while the flagging service was stopped with the limit for that patient within 5 minutes of the restart of the service. | SYS-003 | Yes |

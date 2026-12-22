@@ -10,3 +10,4 @@
 - {id: TC-009, title: Clinician without assignment requests readings, verifies: [SRS-009], expected: The API returns 403.}
 - {id: TC-010, title: Emergency statement on the entry screens, verifies: [SRS-010], expected: The exact statement is visible without scrolling.}
 - {id: TC-011, title: Emergency statement at 180/70 mmHg and 130/120 mmHg, verifies: [SRS-012], expected: The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg.}
+- {id: TC-012, title: Readings stored while the flagging service is stopped, verifies: [SRS-013], expected: Each reading at or above the limit has a flag within 5 minutes of the restart. No reading has two flags.}

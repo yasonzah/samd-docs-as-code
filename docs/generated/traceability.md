@@ -20,12 +20,14 @@ This page links system requirements, software requirements, software items, API 
 | SYS-005 | SRS-010 | ITEM-001 | None | TC-010 | RISK-004 |
 | SYS-001 | SRS-011 | ITEM-001, ITEM-002 | `POST /patients/{patientId}/readings` | TC-002, TC-003 | None |
 | SYS-005 | SRS-012 | ITEM-001 | None | TC-011 | RISK-004 |
+| SYS-003 | SRS-013 | ITEM-004 | None | TC-012 | RISK-001 |
 
 ## Risk controls
 
 | Risk | Software item | Control | Test case |
 | --- | --- | --- | --- |
 | RISK-001 | ITEM-004 | SRS-008 | TC-008 |
+| RISK-001 | ITEM-004 | SRS-013 | TC-012 |
 | RISK-002 | ITEM-002 | SRS-003 | TC-003 |
 | RISK-002 | ITEM-002 | SRS-002 | TC-002 |
 | RISK-003 | ITEM-002 | SRS-004 | TC-004 |
@@ -51,3 +53,4 @@ Each test case is a specification. No test has been executed.
 | TC-009 | Clinician without assignment requests readings | The API returns 403. |
 | TC-010 | Emergency statement on the entry screens | The exact statement is visible without scrolling. |
 | TC-011 | Emergency statement at 180/70 mmHg and 130/120 mmHg | The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg. |
+| TC-012 | Readings stored while the flagging service is stopped | Each reading at or above the limit has a flag within 5 minutes of the restart. No reading has two flags. |

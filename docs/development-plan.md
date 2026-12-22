@@ -91,5 +91,5 @@ An item is committed to a branch before it is verified. The checks and the revie
 | Mixed units | A value in kPa looks like a low value in mmHg. | SRS-003 and the `unit` field in the API |
 | Missing value treated as a number | An empty limit creates no flag. | SRS-007 |
 | Time zone errors | Readings appear in the wrong order. | Time values with an offset in the API |
-| Lost messages between processes | A stored reading is never compared with the limit. | One transaction for the reading and its queue entry, and SRS-008 |
+| Lost messages between processes | A stored reading is never compared with the limit. | One transaction for the reading and its queue entry, SRS-008, and SRS-013 |
 | Missing access check | A caller reads data of another patient. | SRS-009 and one item for all access decisions |

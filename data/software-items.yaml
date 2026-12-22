@@ -27,7 +27,7 @@
   name: Flagging service
   purpose: Stores limits, compares readings with them, and creates flags.
   safety_class: C
-  implements: [SRS-006, SRS-007]
+  implements: [SRS-006, SRS-007, SRS-013]
   interfaces:
     - {to: ITEM-003, description: Internal call. Asks for an access decision.}
   soup: [SOUP-002, SOUP-003]

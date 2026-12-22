@@ -27,6 +27,10 @@ def edit(name, index, **changes):
     return lambda d: d[name][index].update(changes)
 
 
+def edit_plan(change, name="development-plan.md"):
+    return lambda d: d["plans"].update({name: change(d["plans"][name])})
+
+
 CASES = {
     "requirement without shall": (edit(SRS, 0, text="The software stores each reading."), "[schema]"),
     "requirement without source": (edit(SRS, 0, traces_to=[]), "[schema]"),
@@ -73,14 +77,14 @@ CASES = {
         lambda d: [i.update(safety_class="B") for i in d[ITEM]], "[class] no software item"),
     "SOUP version is a range": (edit(SOUP, 0, version=">=0.80"), "[schema]"),
     "plan section missing": (
-        lambda d: d.update(plan=d["plan"].replace("## Integration\n", "")),
-        '[plan] section "Integration" (clause 5.1.5)'),
-    "plan section empty": (
-        lambda d: d.update(plan=d["plan"].split("## Common software defects")[0]
-                           + "## Common software defects\n"),
-        "(clause 5.1.12) is missing or empty"),
+        edit_plan(lambda t: t.replace("## Integration\n", "")),
+        '[plan] docs/development-plan.md: section "Integration" (IEC 62304, 5.1.5)'),
+    "plan section with a comment only": (
+        edit_plan(lambda t: t.split("## Common software defects")[0]
+                  + "## Common software defects\n\n<!-- Guidance -->\n"),
+        "(IEC 62304, 5.1.12) is missing or empty"),
     "placeholder in plan": (
-        lambda d: d.update(plan=d["plan"] + "\nTBD\n"), "[placeholder] docs/development-plan.md"),
+        edit_plan(lambda t: t + "\nTBD\n"), "(IEC 62304, 5.1.12) is not finished"),
     "API operation without requirement": (
         lambda d: next(samd.operations(d["openapi"]))[1].pop("x-requirements"), "[api]"),
     "API operation with unknown requirement": (
@@ -112,7 +116,9 @@ def test_template_matches_schema_but_is_not_a_finished_record(name, data):
     assert any("[placeholder]" in error for error in samd.validate(data))
 
 
-def test_plan_template_has_all_sections_but_is_not_finished(data):
-    data["plan"] = (ROOT / "templates" / "development-plan.md").read_text("utf-8")
-    errors = samd.validate(data)
-    assert errors == ["[placeholder] docs/development-plan.md still contains placeholder text"]
+@pytest.mark.parametrize("name", ["development-plan.md", "risk-management-plan.md"])
+def test_plan_template_has_all_sections_but_is_not_finished(name, data):
+    data["plans"][name] = (ROOT / "templates" / name).read_text("utf-8")
+    errors = [error for error in samd.plan_errors(data) if f"docs/{name}" in error]
+    assert not any(error.startswith("[plan]") for error in errors)
+    assert len(errors) == len(data["policy"]["plans"][name]["sections"]) + 1
