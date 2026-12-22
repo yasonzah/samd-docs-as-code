@@ -1,0 +1,12 @@
+extends: existence
+message: "'%s' is a claim that needs evidence. Remove it."
+level: error
+ignorecase: true
+tokens:
+  - 'guarantees?'
+  - 'completely safe'
+  - 'risk-free'
+  - 'always accurate'
+  - 'MDR compliant'
+  - 'CE marked'
+  - 'FDA approved'

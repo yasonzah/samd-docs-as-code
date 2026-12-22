@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "title",
+      "verifies",
+      "expected"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^TC-[0-9]{3}$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 10
+      },
+      "verifies": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^SRS-[0-9]{3}$"
+        }
+      },
+      "expected": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}

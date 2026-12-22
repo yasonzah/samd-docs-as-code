@@ -1,0 +1,19 @@
+extends: existence
+message: "'%s' cannot be tested. State a measurable value."
+level: error
+ignorecase: true
+tokens:
+  - 'user-friendly'
+  - 'intuitive'
+  - 'easy to use'
+  - 'fast'
+  - 'quickly'
+  - 'as soon as possible'
+  - 'adequate'
+  - 'sufficient'
+  - 'if possible'
+  - 'if necessary'
+  - 'as appropriate'
+  - 'approximately'
+  - 'and/or'
+  - 'etc'

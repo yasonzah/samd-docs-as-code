@@ -1,0 +1,5 @@
+extends: existence
+message: "Use 'shall' for a requirement or plain present tense for a description, not '%s'."
+level: error
+ignorecase: true
+tokens: [should, must, needs to, has to]

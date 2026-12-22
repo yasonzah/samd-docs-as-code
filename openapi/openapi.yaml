@@ -1,0 +1,226 @@
+openapi: 3.1.0
+info:
+  title: CuffNote API
+  version: 0.1.0
+  summary: Home blood pressure readings and flags for clinicians.
+  description: >-
+    Fictional API for a training project. Each operation lists the software
+    requirements that it implements in `x-requirements`.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: https://api.cuffnote.example/v1
+    description: Fictional production server
+security:
+  - bearerAuth: []
+tags:
+  - name: Readings
+    description: Blood pressure readings that patients take at home.
+  - name: Limits
+    description: Patient-specific limits set by clinicians.
+  - name: Flags
+    description: Readings that reached the limit.
+paths:
+  /patients/{patientId}/readings:
+    parameters:
+      - $ref: '#/components/parameters/PatientId'
+    post:
+      operationId: createReading
+      tags: [Readings]
+      summary: Add a reading
+      description: Stores one reading for the patient in the access token.
+      x-requirements: [SRS-001, SRS-002, SRS-003, SRS-004, SRS-009, SRS-011]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReadingInput'
+      responses:
+        '201':
+          description: The reading is stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reading'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/OutOfRange'
+    get:
+      operationId: listReadings
+      tags: [Readings]
+      summary: List readings
+      description: Returns the readings of one patient. The newest reading comes first.
+      x-requirements: [SRS-005, SRS-009]
+      responses:
+        '200':
+          description: The readings of the patient.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reading'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /patients/{patientId}/limit:
+    parameters:
+      - $ref: '#/components/parameters/PatientId'
+    put:
+      operationId: setLimit
+      tags: [Limits]
+      summary: Set the limit
+      description: >-
+        Sets the limit for one patient. Until a clinician sets a limit, 135 mmHg
+        systolic and 85 mmHg diastolic apply.
+      x-requirements: [SRS-006, SRS-007, SRS-009]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Limit'
+      responses:
+        '200':
+          description: The limit is stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Limit'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /patients/{patientId}/flags:
+    parameters:
+      - $ref: '#/components/parameters/PatientId'
+    get:
+      operationId: listFlags
+      tags: [Flags]
+      summary: List flags
+      description: Returns the readings that reached the limit of the patient.
+      x-requirements: [SRS-006, SRS-009]
+      responses:
+        '200':
+          description: The flags of the patient.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Flag'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    PatientId:
+      name: patientId
+      in: path
+      required: true
+      description: Identifier of the patient.
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    ReadingInput:
+      type: object
+      required: [systolic, diastolic, unit, measuredAt]
+      properties:
+        systolic:
+          type: integer
+          minimum: 50
+          maximum: 300
+          description: Systolic pressure.
+          examples: [128]
+        diastolic:
+          type: integer
+          minimum: 30
+          maximum: 200
+          description: Diastolic pressure.
+          examples: [82]
+        unit:
+          type: string
+          const: mmHg
+          description: Unit of both values. The API rejects any other unit.
+        measuredAt:
+          type: string
+          format: date-time
+          description: Time of the measurement.
+    Reading:
+      allOf:
+        - $ref: '#/components/schemas/ReadingInput'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Identifier of the reading.
+    Limit:
+      type: object
+      required: [systolic, diastolic]
+      properties:
+        systolic:
+          type: integer
+          minimum: 50
+          maximum: 300
+          default: 135
+          description: Systolic limit in mmHg.
+        diastolic:
+          type: integer
+          minimum: 30
+          maximum: 200
+          default: 85
+          description: Diastolic limit in mmHg.
+    Flag:
+      type: object
+      required: [reading, createdAt]
+      properties:
+        reading:
+          $ref: '#/components/schemas/Reading'
+        createdAt:
+          type: string
+          format: date-time
+          description: Time when the software created the flag.
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          description: Explanation of the error.
+        field:
+          type: string
+          description: Name of the rejected field.
+        permittedRange:
+          type: string
+          description: Permitted range of the rejected field.
+          examples: [50 to 300 mmHg]
+  responses:
+    BadRequest:
+      description: A mandatory field is missing or malformed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: The caller is neither the patient nor an assigned clinician.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    OutOfRange:
+      description: A value is outside the permitted range or the unit is not mmHg.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

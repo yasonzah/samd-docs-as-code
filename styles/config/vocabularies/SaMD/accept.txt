@@ -1,0 +1,16 @@
+CuffNote
+OpenAPI
+API
+SaMD
+mmHg
+kPa
+[Hh]ypotension
+[Hh]ypertension
+Redocly
+MkDocs
+YAML
+JSON
+GitHub
+Zensical
+Vale
+II[ab]

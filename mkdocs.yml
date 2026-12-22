@@ -1,0 +1,17 @@
+site_name: CuffNote documentation
+site_description: Training project for SaMD documentation as code
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+  font: false
+nav:
+  - Overview: index.md
+  - Software requirements: generated/srs.md
+  - Risk table: generated/risks.md
+  - Traceability matrix: generated/traceability.md
+  - API reference: api/index.md
+  - Automated checks: checks.md
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn

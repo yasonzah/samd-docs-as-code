@@ -1,0 +1,11 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  bugs?: anomaly
+  doctors?|physicians?: clinician
+  alerts?: flag
+  threshold: limit
+  risk mitigation: risk control
+  measurement result: reading

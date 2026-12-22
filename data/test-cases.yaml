@@ -1,0 +1,12 @@
+# Test specifications only. CuffNote is fictional, so no test has been executed.
+- {id: TC-001, title: Reading with a missing mandatory field is rejected, verifies: [SRS-001], expected: The API returns 400 and stores nothing.}
+- {id: TC-002, title: Boundary values of systolic and diastolic pressure, verifies: [SRS-002, SRS-011], expected: "Values 50, 300, 30, and 200 are accepted. Values 49, 301, 29, and 201 return 422 with the field name and range."}
+- {id: TC-003, title: Reading in kPa is rejected, verifies: [SRS-003, SRS-011], expected: The API returns 422 and names the unit field.}
+- {id: TC-004, title: Reading sent for another patient identifier, verifies: [SRS-004, SRS-009], expected: The API returns 403 and stores nothing.}
+- {id: TC-005, title: Order of readings with unordered input, verifies: [SRS-005], expected: The newest measurement time comes first.}
+- {id: TC-006, title: Flag at the limit and one unit below the limit, verifies: [SRS-006], expected: A flag appears within 60 seconds at the limit. No flag appears one unit below it.}
+- {id: TC-007, title: Default limits for a patient without a limit, verifies: [SRS-007], expected: A reading of 135/70 mmHg creates a flag.}
+- {id: TC-008, title: Flagging service stopped for 5 minutes, verifies: [SRS-008], expected: The clinician sees the warning.}
+- {id: TC-009, title: Clinician without assignment requests readings, verifies: [SRS-009], expected: The API returns 403.}
+- {id: TC-010, title: Emergency statement on the entry screens, verifies: [SRS-010], expected: The exact statement is visible without scrolling.}
+- {id: TC-011, title: Emergency statement at 180/70 mmHg and 130/120 mmHg, verifies: [SRS-012], expected: The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg.}

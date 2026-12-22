@@ -1,0 +1,10 @@
+- id: SYS-001
+  text: The system shall accept blood pressure readings that a patient takes at home.
+- id: SYS-002
+  text: The system shall show the clinician the blood pressure history of each assigned patient.
+- id: SYS-003
+  text: The system shall flag readings that reach the limit set by the clinician for that patient.
+- id: SYS-004
+  text: The system shall restrict health data to the patient and the assigned clinicians.
+- id: SYS-005
+  text: The system shall tell the patient that it is not intended for emergencies.

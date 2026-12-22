@@ -1,0 +1,5 @@
+# Test case template. The "verifies" list is what builds the traceability matrix.
+- id: TC-000
+  title: TODO short name of the check
+  verifies: [SRS-000]
+  expected: TODO observable result that decides pass or fail

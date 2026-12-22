@@ -1,0 +1,55 @@
+# Probability is the probability of harm. For software causes, the initial
+# estimate assumes that the software failure occurs.
+- id: RISK-001
+  hazard: Incorrect output (missing flag)
+  sequence: The flagging service stops. New readings above the limit create no flag.
+  hazardous_situation: The clinician assumes that blood pressure is controlled.
+  harm: Stroke after delayed change of therapy
+  software_item: Flagging service
+  initial: {severity: 4, probability: 3}
+  controls:
+    - {type: protective, requirement: SRS-008}
+  residual: {severity: 4, probability: 1}
+- id: RISK-002
+  hazard: Incorrect data (wrong unit)
+  sequence: The patient enters a value in kPa. The software treats it as mmHg.
+  hazardous_situation: The clinician sees a value that is far too low.
+  harm: Stroke after delayed change of therapy
+  software_item: Reading intake
+  initial: {severity: 4, probability: 2}
+  controls:
+    - {type: inherent, requirement: SRS-003}
+    - {type: protective, requirement: SRS-002}
+  residual: {severity: 4, probability: 1}
+- id: RISK-003
+  hazard: Incorrect data (wrong patient)
+  sequence: The software stores a reading under the identifier of another patient.
+  hazardous_situation: The clinician changes therapy on the basis of data from another patient.
+  harm: Fall with fracture caused by hypotension after unnecessary medication
+  software_item: Reading intake
+  initial: {severity: 3, probability: 3}
+  controls:
+    - {type: inherent, requirement: SRS-004}
+    - {type: protective, requirement: SRS-009}
+  residual: {severity: 3, probability: 1}
+- id: RISK-004
+  hazard: Reasonably foreseeable misuse (use in an emergency)
+  sequence: The patient has acute symptoms, enters a reading, and waits for a reply.
+  hazardous_situation: Emergency care starts late.
+  harm: Permanent impairment after stroke
+  software_item: Patient app
+  initial: {severity: 4, probability: 2}
+  controls:
+    - {type: protective, requirement: SRS-012}
+    - {type: information, requirement: SRS-010}
+  residual: {severity: 4, probability: 1}
+- id: RISK-005
+  hazard: Incorrect configuration (no limit set)
+  sequence: The clinician sets no limit. The software compares readings with an empty value.
+  hazardous_situation: High readings create no flag.
+  harm: Stroke after delayed change of therapy
+  software_item: Flagging service
+  initial: {severity: 4, probability: 3}
+  controls:
+    - {type: inherent, requirement: SRS-007}
+  residual: {severity: 4, probability: 1}

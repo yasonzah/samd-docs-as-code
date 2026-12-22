@@ -1,0 +1,57 @@
+# type follows the content list in IEC 62304 clause 5.2.2.
+- id: SRS-001
+  type: interface
+  text: The software shall accept a reading only if it contains systolic pressure, diastolic pressure, unit, and measurement time.
+  traces_to: [SYS-001]
+- id: SRS-002
+  type: data
+  text: The software shall reject a reading if systolic pressure is outside 50 to 300 mmHg or diastolic pressure is outside 30 to 200 mmHg.
+  traces_to: [SYS-001]
+  risk_control: true
+- id: SRS-003
+  type: data
+  text: The software shall reject a reading if its unit is not mmHg.
+  traces_to: [SYS-001]
+  risk_control: true
+- id: SRS-004
+  type: functional
+  text: The software shall store each reading under the patient identifier in the access token.
+  traces_to: [SYS-001, SYS-004]
+  risk_control: true
+- id: SRS-005
+  type: functional
+  text: The software shall return the readings of one patient in descending order of measurement time.
+  traces_to: [SYS-002]
+- id: SRS-006
+  type: functional
+  text: The software shall create a flag within 60 seconds of storing a reading if systolic or diastolic pressure is equal to or above the limit for that patient.
+  traces_to: [SYS-003]
+- id: SRS-007
+  type: functional
+  text: The software shall apply limits of 135 mmHg systolic and 85 mmHg diastolic if the clinician has set no limit for the patient.
+  traces_to: [SYS-003]
+  risk_control: true
+- id: SRS-008
+  type: alarm
+  text: The software shall show the clinician a warning if the flagging service has processed no data for 5 minutes.
+  traces_to: [SYS-003]
+  risk_control: true
+- id: SRS-009
+  type: security
+  text: The software shall deny a request for patient data if the caller is neither that patient nor an assigned clinician.
+  traces_to: [SYS-004]
+  risk_control: true
+- id: SRS-010
+  type: user-interface
+  text: The software shall show the statement "Not for emergencies. Call your local emergency number." on each screen where the patient enters a reading.
+  traces_to: [SYS-005]
+  risk_control: true
+- id: SRS-011
+  type: user-interface
+  text: The software shall show an error message that names the rejected field and its permitted range if it rejects a reading.
+  traces_to: [SYS-001]
+- id: SRS-012
+  type: alarm
+  text: The software shall show the emergency statement and block further entries until the patient confirms it if systolic pressure is 180 mmHg or higher or diastolic pressure is 120 mmHg or higher.
+  traces_to: [SYS-005]
+  risk_control: true

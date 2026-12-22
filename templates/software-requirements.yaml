@@ -1,0 +1,6 @@
+# SRS template (IEC 62304, clause 5.2). Copy the entry into data/software-requirements.yaml.
+- id: SRS-000                # Unique. Never reuse the number of a deleted requirement.
+  type: functional           # Content type from clause 5.2.2. See schemas/ for the list.
+  text: The software shall TODO describe one testable behavior with a measurable limit.
+  traces_to: [SYS-000]       # At least one system requirement.
+  risk_control: false        # true if a risk in data/risks.yaml uses it as a control.
