@@ -18,7 +18,7 @@ This page records risk analysis, evaluation, and control (ISO 14971, clauses 5 t
 
 | ID | Initial risk | Controls | Residual risk |
 | --- | --- | --- | --- |
-| RISK-001 | S4 P3, unacceptable | SRS-008 (protective) | S4 P1, acceptable |
+| RISK-001 | S4 P3, unacceptable | SRS-008 (protective), SRS-013 (protective) | S4 P1, acceptable |
 | RISK-002 | S4 P2, unacceptable | SRS-003 (inherent), SRS-002 (protective) | S4 P1, acceptable |
 | RISK-003 | S3 P3, unacceptable | SRS-004 (inherent), SRS-009 (protective) | S3 P1, acceptable |
 | RISK-004 | S4 P2, unacceptable | SRS-012 (protective), SRS-010 (information) | S4 P1, acceptable |

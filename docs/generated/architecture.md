@@ -28,7 +28,7 @@ flowchart LR
 | ITEM-001 | Patient app | Lets the patient enter readings and shows errors and emergency statements. | C | SRS-010, SRS-011, SRS-012 | SOUP-001 |
 | ITEM-002 | Reading service | Checks, stores, and returns readings. | C | SRS-001, SRS-002, SRS-003, SRS-004, SRS-005, SRS-011 | SOUP-002, SOUP-003 |
 | ITEM-003 | Access control | Decides whether a caller can use the data of a patient. | C | SRS-009 | SOUP-004 |
-| ITEM-004 | Flagging service | Stores limits, compares readings with them, and creates flags. | C | SRS-006, SRS-007 | SOUP-002, SOUP-003 |
+| ITEM-004 | Flagging service | Stores limits, compares readings with them, and creates flags. | C | SRS-006, SRS-007, SRS-013 | SOUP-002, SOUP-003 |
 | ITEM-005 | Clinician portal | Shows readings, flags, and warnings to the clinician. | C | SRS-008 | None |
 
 ## Interfaces

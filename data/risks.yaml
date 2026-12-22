@@ -9,6 +9,7 @@
   initial: {severity: 4, probability: 3}
   controls:
     - {type: protective, requirement: SRS-008}
+    - {type: protective, requirement: SRS-013}
   residual: {severity: 4, probability: 1}
 - id: RISK-002
   hazard: Incorrect data (wrong unit)
