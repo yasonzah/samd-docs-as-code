@@ -2,37 +2,37 @@
 
 # Traceability matrix
 
-This page links system requirements, software requirements, API operations, test cases, and risks (IEC 62304, clauses 5.1.1 and 7.3.3).
+This page links system requirements, software requirements, software items, API operations, test cases, and risks (IEC 62304, clauses 5.1.1 and 7.3.3).
 
 ## Requirements
 
-| System | Software | API operation | Test case | Risk |
-| --- | --- | --- | --- | --- |
-| SYS-001 | SRS-001 | `POST /patients/{patientId}/readings` | TC-001 | None |
-| SYS-001 | SRS-002 | `POST /patients/{patientId}/readings` | TC-002 | RISK-002 |
-| SYS-001 | SRS-003 | `POST /patients/{patientId}/readings` | TC-003 | RISK-002 |
-| SYS-001, SYS-004 | SRS-004 | `POST /patients/{patientId}/readings` | TC-004 | RISK-003 |
-| SYS-002 | SRS-005 | `GET /patients/{patientId}/readings` | TC-005 | None |
-| SYS-003 | SRS-006 | `PUT /patients/{patientId}/limit`, `GET /patients/{patientId}/flags` | TC-006 | None |
-| SYS-003 | SRS-007 | `PUT /patients/{patientId}/limit` | TC-007 | RISK-005 |
-| SYS-003 | SRS-008 | None | TC-008 | RISK-001 |
-| SYS-004 | SRS-009 | `POST /patients/{patientId}/readings`, `GET /patients/{patientId}/readings`, `PUT /patients/{patientId}/limit`, `GET /patients/{patientId}/flags` | TC-004, TC-009 | RISK-003 |
-| SYS-005 | SRS-010 | None | TC-010 | RISK-004 |
-| SYS-001 | SRS-011 | `POST /patients/{patientId}/readings` | TC-002, TC-003 | None |
-| SYS-005 | SRS-012 | None | TC-011 | RISK-004 |
+| System | Software | Item | API operation | Test case | Risk |
+| --- | --- | --- | --- | --- | --- |
+| SYS-001 | SRS-001 | ITEM-002 | `POST /patients/{patientId}/readings` | TC-001 | None |
+| SYS-001 | SRS-002 | ITEM-002 | `POST /patients/{patientId}/readings` | TC-002 | RISK-002 |
+| SYS-001 | SRS-003 | ITEM-002 | `POST /patients/{patientId}/readings` | TC-003 | RISK-002 |
+| SYS-001, SYS-004 | SRS-004 | ITEM-002 | `POST /patients/{patientId}/readings` | TC-004 | RISK-003 |
+| SYS-002 | SRS-005 | ITEM-002 | `GET /patients/{patientId}/readings` | TC-005 | None |
+| SYS-003 | SRS-006 | ITEM-004 | `PUT /patients/{patientId}/limit`, `GET /patients/{patientId}/flags` | TC-006 | None |
+| SYS-003 | SRS-007 | ITEM-004 | `PUT /patients/{patientId}/limit` | TC-007 | RISK-005 |
+| SYS-003 | SRS-008 | ITEM-005 | `GET /flagging-status` | TC-008 | RISK-001 |
+| SYS-004 | SRS-009 | ITEM-003 | `POST /patients/{patientId}/readings`, `GET /patients/{patientId}/readings`, `PUT /patients/{patientId}/limit`, `GET /patients/{patientId}/flags` | TC-004, TC-009 | RISK-003 |
+| SYS-005 | SRS-010 | ITEM-001 | None | TC-010 | RISK-004 |
+| SYS-001 | SRS-011 | ITEM-001, ITEM-002 | `POST /patients/{patientId}/readings` | TC-002, TC-003 | None |
+| SYS-005 | SRS-012 | ITEM-001 | None | TC-011 | RISK-004 |
 
 ## Risk controls
 
 | Risk | Software item | Control | Test case |
 | --- | --- | --- | --- |
-| RISK-001 | Flagging service | SRS-008 | TC-008 |
-| RISK-002 | Reading intake | SRS-003 | TC-003 |
-| RISK-002 | Reading intake | SRS-002 | TC-002 |
-| RISK-003 | Reading intake | SRS-004 | TC-004 |
-| RISK-003 | Reading intake | SRS-009 | TC-004, TC-009 |
-| RISK-004 | Patient app | SRS-012 | TC-011 |
-| RISK-004 | Patient app | SRS-010 | TC-010 |
-| RISK-005 | Flagging service | SRS-007 | TC-007 |
+| RISK-001 | ITEM-004 | SRS-008 | TC-008 |
+| RISK-002 | ITEM-002 | SRS-003 | TC-003 |
+| RISK-002 | ITEM-002 | SRS-002 | TC-002 |
+| RISK-003 | ITEM-002 | SRS-004 | TC-004 |
+| RISK-003 | ITEM-002 | SRS-009 | TC-004, TC-009 |
+| RISK-004 | ITEM-001 | SRS-012 | TC-011 |
+| RISK-004 | ITEM-001 | SRS-010 | TC-010 |
+| RISK-005 | ITEM-004 | SRS-007 | TC-007 |
 
 ## Test cases
 

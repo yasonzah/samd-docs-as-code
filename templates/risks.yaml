@@ -4,7 +4,7 @@
   sequence: TODO sequence of events, including the software cause
   hazardous_situation: TODO how people are exposed to the hazard
   harm: TODO injury or damage to health
-  software_item: TODO software item that contributes
+  software_item: ITEM-000     # Software item that contributes.
   initial: {severity: 3, probability: 3}     # Scales are in data/policy.yaml.
   controls:                                   # Priority order of ISO 14971, clause 7.1:
     - {type: inherent, requirement: SRS-000}  # inherent, then protective, then information.

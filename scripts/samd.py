@@ -14,7 +14,9 @@ import yaml
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
-RECORDS = ["system-requirements", "software-requirements", "test-cases", "risks"]
+RECORDS = ["system-requirements", "software-requirements", "test-cases", "risks",
+           "software-items", "soup"]
+CLASSES = "ABC"
 HTTP_METHODS = {"get", "put", "post", "delete", "patch", "head", "options", "trace"}
 PLACEHOLDER = re.compile(r"\b(TODO|TBD|TBC|FIXME|XXX)\b", re.IGNORECASE)
 
@@ -39,6 +41,7 @@ def read_yaml(path):
 def load(root=ROOT):
     data = {name: read_yaml(root / "data" / f"{name}.yaml") for name in RECORDS}
     data["policy"] = read_yaml(root / "data" / "policy.yaml")
+    data["plan"] = (root / "docs" / "development-plan.md").read_text("utf-8")
     data["openapi"] = read_yaml(root / "openapi" / "openapi.yaml")
     return data
 
@@ -67,13 +70,68 @@ def operations(openapi):
                 yield f"{method.upper()} {path}", operation
 
 
+def sections(markdown):
+    """Map each level 2 heading to the text below it."""
+    parts = re.split(r"^## +(.+?) *$", markdown, flags=re.MULTILINE)
+    return dict(zip(parts[1::2], (body.strip() for body in parts[2::2])))
+
+
+def architecture_errors(data, ids):
+    errors = []
+    system_class = data["policy"]["software_safety_class"]
+    items = {item["id"]: item for item in data["software-items"]}
+    used = {
+        "software-requirements": {r for i in items.values() for r in i["implements"]},
+        "soup": {s for i in items.values() for s in i.get("soup", [])},
+    }
+    for item in items.values():
+        refs = [("software-requirements", r) for r in item["implements"]]
+        refs += [("soup", s) for s in item.get("soup", [])]
+        refs += [("software-items", i["to"]) for i in item.get("interfaces", [])]
+        for name, ref in refs:
+            if ref not in ids[name]:
+                errors.append(f"[link] {item['id']} refers to unknown {ref}")
+        if CLASSES.index(item["safety_class"]) > CLASSES.index(system_class):
+            errors.append(f"[class] {item['id']} has a higher class than the software system")
+        if item["safety_class"] < system_class and "segregation" not in item:
+            errors.append(f"[class] {item['id']} is below class {system_class} "
+                          "but has no segregation rationale")
+    if all(item["safety_class"] < system_class for item in items.values()):
+        errors.append(f"[class] no software item has the system class {system_class}")
+    for ref in sorted(ids["software-requirements"] - used["software-requirements"]):
+        errors.append(f"[coverage] {ref} is not allocated to a software item")
+    for ref in sorted(ids["soup"] - used["soup"]):
+        errors.append(f"[coverage] {ref} is not used by a software item")
+
+    for risk in data["risks"]:
+        item = items.get(risk["software_item"])
+        if item is None:
+            errors.append(f"[link] {risk['id']} refers to unknown {risk['software_item']}")
+        elif (risk["initial"]["severity"] >= data["policy"]["serious_injury_from"]
+                and item["safety_class"] != "C"):
+            errors.append(f"[class] {risk['id']} can lead to serious injury, "
+                          f"but {item['id']} is class {item['safety_class']}")
+    return errors
+
+
+def plan_errors(data):
+    errors = []
+    plan = sections(data["plan"])
+    for clause, title in data["policy"]["plan_sections"].items():
+        if not plan.get(title):
+            errors.append(f"[plan] section \"{title}\" (clause {clause}) is missing or empty")
+    if PLACEHOLDER.search(data["plan"]):
+        errors.append("[placeholder] docs/development-plan.md still contains placeholder text")
+    return errors
+
+
 def validate(data):
     errors = [e for name in RECORDS for e in schema_errors(name, data[name])]
     if errors:
         return errors  # The link checks need well-formed records.
 
     policy = data["policy"]
-    systems, requirements, tests, risks = (data[name] for name in RECORDS)
+    systems, requirements, tests, risks, items, soup = (data[name] for name in RECORDS)
     ids = {name: {r["id"] for r in data[name]} for name in RECORDS}
 
     for name in RECORDS:
@@ -130,7 +188,7 @@ def validate(data):
         for ref in refs:
             if ref not in ids["software-requirements"]:
                 errors.append(f"[api] {name} refers to unknown {ref}")
-    return errors
+    return errors + architecture_errors(data, ids) + plan_errors(data)
 
 
 def table(header, rows):
@@ -146,7 +204,7 @@ def page(title, intro, *parts):
 
 def render(data):
     policy = data["policy"]
-    systems, requirements, tests, risks = (data[name] for name in RECORDS)
+    systems, requirements, tests, risks, items, soup = (data[name] for name in RECORDS)
     joined = lambda items: ", ".join(items) or "None"
 
     def level(value):
@@ -195,6 +253,7 @@ def render(data):
         rid = req["id"]
         rows.append([
             joined(req["traces_to"]), rid,
+            joined(i["id"] for i in items if rid in i["implements"]),
             joined(f"`{n}`" for n, op in operations(data["openapi"])
                    if rid in op.get("x-requirements", [])),
             joined(t["id"] for t in tests if rid in t["verifies"]),
@@ -202,10 +261,10 @@ def render(data):
         ])
     trace = page(
         "Traceability matrix",
-        "This page links system requirements, software requirements, API operations, "
+        "This page links system requirements, software requirements, software items, API operations, "
         "test cases, and risks (IEC 62304, clauses 5.1.1 and 7.3.3).",
         "## Requirements\n",
-        table(["System", "Software", "API operation", "Test case", "Risk"], rows),
+        table(["System", "Software", "Item", "API operation", "Test case", "Risk"], rows),
         "## Risk controls\n",
         table(["Risk", "Software item", "Control", "Test case"],
               [[r["id"], r["software_item"], c["requirement"],
@@ -216,7 +275,39 @@ def render(data):
         table(["ID", "Title", "Expected result"],
               [[t["id"], t["title"], t["expected"]] for t in tests]),
     )
-    return {"srs.md": srs, "risks.md": risk_page, "traceability.md": trace}
+    diagram = ["```mermaid", "flowchart LR"]
+    diagram += [f'  {i["id"]}["{i["name"]}<br/>{i["id"]}, class {i["safety_class"]}"]'
+                for i in items]
+    diagram += [f'  {i["id"]} --> {link["to"]}' for i in items
+                for link in i.get("interfaces", [])]
+    diagram += ["```", ""]
+    names = {i["id"]: i["name"] for i in items}
+    architecture = page(
+        "Software architecture",
+        f"This page divides {policy['product']} into software items (IEC 62304, clause 5.3). "
+        "An arrow points from the item that sends a request or data to the item that receives it.",
+        "## Overview\n",
+        "\n".join(diagram),
+        "## Software items\n",
+        table(["ID", "Name", "Purpose", "Class", "Requirements", "SOUP"],
+              [[i["id"], i["name"], i["purpose"], i["safety_class"], joined(i["implements"]),
+                joined(i.get("soup", []))] for i in items]),
+        "## Interfaces\n",
+        table(["From", "To", "Description"],
+              [[i["name"], names[link["to"]], link["description"]]
+               for i in items for link in i.get("interfaces", [])]),
+        "## Segregation for risk control\n",
+        table(["Item", "Segregation"],
+              [[i["name"], i["segregation"]] for i in items if "segregation" in i]),
+        "## SOUP\n",
+        "SOUP is software of unknown provenance. The products are real, but their selection is "
+        "an example. Nobody has evaluated their published anomaly lists (clause 7.1.3).\n",
+        table(["ID", "Name", "Manufacturer", "Version", "Requirements", "Environment"],
+              [[s["id"], s["name"], s["manufacturer"], s["version"], s["requirements"],
+                s["environment"]] for s in soup]),
+    )
+    return {"srs.md": srs, "risks.md": risk_page, "traceability.md": trace,
+            "architecture.md": architecture}
 
 
 def main(argv):

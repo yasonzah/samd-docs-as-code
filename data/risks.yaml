@@ -5,7 +5,7 @@
   sequence: The flagging service stops. New readings above the limit create no flag.
   hazardous_situation: The clinician assumes that blood pressure is controlled.
   harm: Stroke after delayed change of therapy
-  software_item: Flagging service
+  software_item: ITEM-004
   initial: {severity: 4, probability: 3}
   controls:
     - {type: protective, requirement: SRS-008}
@@ -15,7 +15,7 @@
   sequence: The patient enters a value in kPa. The software treats it as mmHg.
   hazardous_situation: The clinician sees a value that is far too low.
   harm: Stroke after delayed change of therapy
-  software_item: Reading intake
+  software_item: ITEM-002
   initial: {severity: 4, probability: 2}
   controls:
     - {type: inherent, requirement: SRS-003}
@@ -26,7 +26,7 @@
   sequence: The software stores a reading under the identifier of another patient.
   hazardous_situation: The clinician changes therapy on the basis of data from another patient.
   harm: Fall with fracture caused by hypotension after unnecessary medication
-  software_item: Reading intake
+  software_item: ITEM-002
   initial: {severity: 3, probability: 3}
   controls:
     - {type: inherent, requirement: SRS-004}
@@ -37,7 +37,7 @@
   sequence: The patient has acute symptoms, enters a reading, and waits for a reply.
   hazardous_situation: Emergency care starts late.
   harm: Permanent impairment after stroke
-  software_item: Patient app
+  software_item: ITEM-001
   initial: {severity: 4, probability: 2}
   controls:
     - {type: protective, requirement: SRS-012}
@@ -48,7 +48,7 @@
   sequence: The clinician sets no limit. The software compares readings with an empty value.
   hazardous_situation: High readings create no flag.
   harm: Stroke after delayed change of therapy
-  software_item: Flagging service
+  software_item: ITEM-004
   initial: {severity: 4, probability: 3}
   controls:
     - {type: inherent, requirement: SRS-007}

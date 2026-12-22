@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import samd  # noqa: E402
 
 SRS, TC, SYS, RISK = "software-requirements", "test-cases", "system-requirements", "risks"
+ITEM, SOUP = "software-items", "soup"
 
 
 @pytest.fixture
@@ -53,6 +54,33 @@ CASES = {
         "only on information"),
     "safety class too low": (
         lambda d: d["policy"].update(software_safety_class="B"), "[class] RISK-001"),
+    "requirement without item": (
+        edit(ITEM, 2, implements=["SRS-001"]), "[coverage] SRS-009 is not allocated"),
+    "unknown requirement in item": (edit(ITEM, 0, implements=["SRS-999"]), "unknown SRS-999"),
+    "unknown SOUP in item": (edit(ITEM, 0, soup=["SOUP-999"]), "unknown SOUP-999"),
+    "SOUP without item": (edit(ITEM, 2, soup=["SOUP-002"]), "[coverage] SOUP-004"),
+    "interface to unknown item": (
+        edit(ITEM, 0, interfaces=[{"to": "ITEM-999", "description": "HTTPS. Sends data."}]),
+        "unknown ITEM-999"),
+    "risk with unknown item": (edit(RISK, 0, software_item="ITEM-999"), "unknown ITEM-999"),
+    "item class above system class": (
+        lambda d: d["policy"].update(software_safety_class="B"), "[class] ITEM-001 has a higher"),
+    "item class too low for its risk": (
+        edit(ITEM, 3, safety_class="B"), "[class] RISK-001 can lead to serious injury, but ITEM-004"),
+    "lower class without segregation": (
+        edit(ITEM, 4, safety_class="B"), "[class] ITEM-005 is below class C"),
+    "no item with system class": (
+        lambda d: [i.update(safety_class="B") for i in d[ITEM]], "[class] no software item"),
+    "SOUP version is a range": (edit(SOUP, 0, version=">=0.80"), "[schema]"),
+    "plan section missing": (
+        lambda d: d.update(plan=d["plan"].replace("## Integration\n", "")),
+        '[plan] section "Integration" (clause 5.1.5)'),
+    "plan section empty": (
+        lambda d: d.update(plan=d["plan"].split("## Common software defects")[0]
+                           + "## Common software defects\n"),
+        "(clause 5.1.12) is missing or empty"),
+    "placeholder in plan": (
+        lambda d: d.update(plan=d["plan"] + "\nTBD\n"), "[placeholder] docs/development-plan.md"),
     "API operation without requirement": (
         lambda d: next(samd.operations(d["openapi"]))[1].pop("x-requirements"), "[api]"),
     "API operation with unknown requirement": (
@@ -76,9 +104,15 @@ def test_duplicate_yaml_key_is_rejected(tmp_path):
         samd.read_yaml(file)
 
 
-@pytest.mark.parametrize("name", [SRS, TC, RISK])
+@pytest.mark.parametrize("name", [SRS, TC, RISK, ITEM, SOUP])
 def test_template_matches_schema_but_is_not_a_finished_record(name, data):
     template = samd.read_yaml(ROOT / "templates" / f"{name}.yaml")
     assert samd.schema_errors(name, template) == []
     data[name] += template
     assert any("[placeholder]" in error for error in samd.validate(data))
+
+
+def test_plan_template_has_all_sections_but_is_not_finished(data):
+    data["plan"] = (ROOT / "templates" / "development-plan.md").read_text("utf-8")
+    errors = samd.validate(data)
+    assert errors == ["[placeholder] docs/development-plan.md still contains placeholder text"]

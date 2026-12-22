@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "name",
+      "purpose",
+      "safety_class",
+      "implements"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^ITEM-[0-9]{3}$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 3
+      },
+      "purpose": {
+        "type": "string",
+        "minLength": 10
+      },
+      "safety_class": {
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "implements": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^SRS-[0-9]{3}$"
+        }
+      },
+      "interfaces": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "to",
+            "description"
+          ],
+          "properties": {
+            "to": {
+              "type": "string",
+              "pattern": "^ITEM-[0-9]{3}$"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        }
+      },
+      "soup": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^SOUP-[0-9]{3}$"
+        }
+      },
+      "segregation": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}

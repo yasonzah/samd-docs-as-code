@@ -17,7 +17,9 @@ CuffNote collects blood pressure readings that adults with diagnosed hypertensio
 
 | Document | Standard |
 | --- | --- |
+| [Software development plan](development-plan.md) | IEC 62304, clause 5.1 |
 | [Software requirements specification](generated/srs.md) | IEC 62304, clause 5.2 |
+| [Software architecture](generated/architecture.md) | IEC 62304, clause 5.3 |
 | [Risk table](generated/risks.md) | ISO 14971, clauses 5 to 7 |
 | [Traceability matrix](generated/traceability.md) | IEC 62304, clauses 5.1.1 and 7.3.3 |
 | [API reference](api/index.md) | None |

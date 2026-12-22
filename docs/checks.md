@@ -10,6 +10,10 @@ Each pull request runs these checks. A failed check fails the workflow.
 | Risk evaluation | Unacceptable residual risk | ISO 14971, 7.3 |
 | Risk control | Risks without controls, and unacceptable risks that rely only on information for safety | ISO 14971, 7.1 |
 | Safety class | Serious harm in the risk table while the software safety class is below C | IEC 62304, 4.3 |
+| Architecture | Requirements without a software item, unused SOUP, and links to unknown items | IEC 62304, 5.3.1 and 5.3.6 |
+| Item class | Items above the system class, lower classes without a segregation rationale, and serious harm from an item below class C | IEC 62304, 4.3 and 5.3.5 |
+| SOUP version | A version range in place of an exact version | IEC 62304, 8.1.2 |
+| Development plan | Missing or empty sections and placeholder text | IEC 62304, 5.1.1 to 5.1.12 |
 | API links | API operations without a software requirement | Project rule |
 | OpenAPI | Errors in the API description | Project rule |
 | Generated pages | Pages that do not match the records | Project rule |

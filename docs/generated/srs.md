@@ -25,7 +25,7 @@ This page lists the software requirements of CuffNote (IEC 62304, clause 5.2). S
 | SRS-005 | functional | The software shall return the readings of one patient in descending order of measurement time. | SYS-002 | No |
 | SRS-006 | functional | The software shall create a flag within 60 seconds of storing a reading if systolic or diastolic pressure is equal to or above the limit for that patient. | SYS-003 | No |
 | SRS-007 | functional | The software shall apply limits of 135 mmHg systolic and 85 mmHg diastolic if the clinician has set no limit for the patient. | SYS-003 | Yes |
-| SRS-008 | alarm | The software shall show the clinician a warning if the flagging service has processed no data for 5 minutes. | SYS-003 | Yes |
+| SRS-008 | alarm | The software shall show the clinician a warning if the flagging service has recorded no heartbeat for 5 minutes. | SYS-003 | Yes |
 | SRS-009 | security | The software shall deny a request for patient data if the caller is neither that patient nor an assigned clinician. | SYS-004 | Yes |
 | SRS-010 | user-interface | The software shall show the statement "Not for emergencies. Call your local emergency number." on each screen where the patient enters a reading. | SYS-005 | Yes |
 | SRS-011 | user-interface | The software shall show an error message that names the rejected field and its permitted range if it rejects a reading. | SYS-001 | No |

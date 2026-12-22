@@ -8,7 +8,7 @@ CuffNote does not exist. Do not use this repository for patient care or as evide
 
 | Path | Content |
 | --- | --- |
-| `data/` | Requirements, risks, test cases, and project policy. Edit these files. |
+| `data/` | Requirements, risks, test cases, software items, SOUP, and project policy. Edit these files. |
 | `templates/` | Empty entries with comments. Copy them into `data/`. |
 | `schemas/` | JSON Schema for each record type |
 | `openapi/` | API description |
