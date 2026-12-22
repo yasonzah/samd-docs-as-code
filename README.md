@@ -86,3 +86,7 @@ You need Python 3.12 or later, Node.js 22 or later, and [Vale](https://vale.sh) 
 ## Standards
 
 The records follow IEC 62304:2006+A1:2015 and ISO 14971:2019. The repository cites clause numbers and does not reproduce the text of the standards.
+
+## License
+
+This project is available under the [MIT License](LICENSE).
