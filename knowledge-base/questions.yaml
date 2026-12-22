@@ -1,0 +1,153 @@
+# Reference questions for the search check. Each question uses the words of its
+# audience, so the wording often differs from the documents.
+#
+# sources: chunks that each contain the answer. The search passes if it returns
+#          at least one of them.
+# facts:   parts of the answer that occur in each source. If a record changes,
+#          the check fails until someone updates the reference answer.
+
+# Developers who integrate the API
+- id: Q-001
+  audience: developer
+  question: Which fields do I have to send when I create a reading?
+  answer: Systolic pressure, diastolic pressure, unit, and measurement time.
+  sources: [API-createReading, SRS-001]
+  facts: [systolic, diastolic, unit]
+- id: Q-002
+  audience: developer
+  question: Why does the API return 422?
+  answer: A value is outside the permitted range, or the unit is not mmHg.
+  sources: [API-createReading]
+  facts: ["422", outside the permitted range, mmHg]
+- id: Q-003
+  audience: developer
+  question: Can I submit values in kPa?
+  answer: No. The software rejects a reading if its unit is not mmHg.
+  sources: [SRS-003, TC-003]
+  facts: [mmHg]
+- id: Q-004
+  audience: developer
+  question: In what order does the history come back?
+  answer: In descending order of measurement time, so the newest reading comes first.
+  sources: [SRS-005]
+  facts: [descending]
+- id: Q-005
+  audience: developer
+  question: How do I check that the flagging service is still alive?
+  answer: Call GET /flagging-status. It returns the time of the last heartbeat.
+  sources: [API-getFlaggingStatus]
+  facts: [/flagging-status, heartbeat]
+- id: Q-006
+  audience: developer
+  question: Which database version does the project use?
+  answer: PostgreSQL 18.7.
+  sources: [SOUP-003]
+  facts: [PostgreSQL, "18.7"]
+- id: Q-007
+  audience: developer
+  question: What happens if I request data of a patient who is not assigned to the caller?
+  answer: The software denies the request, and the API returns 403.
+  sources: [SRS-009, TC-009]
+  facts: [deny]
+
+# Support staff who answer clinicians and patients
+- id: Q-008
+  audience: support
+  question: What threshold applies if the doctor has not configured one?
+  answer: 135 mmHg systolic and 85 mmHg diastolic.
+  sources: [SRS-007, API-setLimit]
+  facts: ["135", "85"]
+- id: Q-009
+  audience: support
+  question: How long does it take until a high reading triggers an alert?
+  answer: At most 60 seconds after the software stores the reading.
+  sources: [SRS-006]
+  facts: [60 seconds]
+- id: Q-010
+  audience: support
+  question: The patient entered 185 systolic and the app is blocked. Why?
+  answer: >-
+    From 180 mmHg systolic or 120 mmHg diastolic, the app shows the emergency
+    statement and blocks further entries until the patient confirms it.
+  sources: [SRS-012]
+  facts: ["180", "120", confirms]
+- id: Q-011
+  audience: support
+  question: Can patients use the app in an emergency?
+  answer: No. CuffNote is not intended for emergencies.
+  sources: [SYS-005, SRS-010, DOC-index-intended-purpose]
+  facts: [for emergencies]
+- id: Q-012
+  audience: support
+  question: Who is the product meant for?
+  answer: Adults with diagnosed hypertension who take blood pressure readings at home.
+  sources: [DOC-index-intended-purpose]
+  facts: [adults with diagnosed hypertension]
+- id: Q-013
+  audience: support
+  question: What does the doctor see when alerts stop working?
+  answer: A warning, if the flagging service has recorded no heartbeat for 5 minutes.
+  sources: [SRS-008]
+  facts: [warning, 5 minutes]
+- id: Q-014
+  audience: support
+  question: Are readings lost if they arrive during an outage of the flagging service?
+  answer: >-
+    No. The software compares them with the limit within 5 minutes of the restart.
+  sources: [SRS-013]
+  facts: [within 5 minutes of the restart]
+
+# Auditors and quality managers
+- id: Q-015
+  audience: auditor
+  question: What is the software safety class and why?
+  answer: Class C, provisional, because a missing flag can contribute to a stroke.
+  sources: [DOC-index-classification]
+  facts: [C, stroke, provisional]
+- id: Q-016
+  audience: auditor
+  question: What stops a reading from being saved to the wrong patient?
+  answer: >-
+    The software stores each reading under the patient identifier in the access
+    token (SRS-004) and denies requests from other callers (SRS-009).
+  sources: [RISK-003]
+  facts: [SRS-004, SRS-009]
+- id: Q-017
+  audience: auditor
+  question: When is a residual risk acceptable?
+  answer: >-
+    When its probability is not above the highest acceptable level for its
+    severity. For S4 and S5 that level is P1.
+  sources: [DOC-risk-management-plan-criteria-for-risk-acceptability]
+  facts: [S4 and S5, P1]
+- id: Q-018
+  audience: auditor
+  question: Who accepts the overall residual risk?
+  answer: The head of the manufacturer.
+  sources: [DOC-risk-management-plan-responsibilities-and-authorities]
+  facts: [Head of the manufacturer, Accepts the overall residual risk]
+- id: Q-019
+  audience: auditor
+  question: How often are customer complaints reviewed after release?
+  answer: Each week, by the risk manager.
+  sources: [DOC-risk-management-plan-production-and-post-production-information]
+  facts: [Complaints, Each week, Risk manager]
+- id: Q-020
+  audience: auditor
+  question: How is the control for a missing limit tested?
+  answer: >-
+    TC-007 checks the default limits for a patient without a limit.
+  sources: [TC-007, SRS-007]
+  facts: [TC-007, Default limits]
+- id: Q-021
+  audience: auditor
+  question: How are bugs recorded?
+  answer: As issues in GitHub with the affected version, the effect on safety, and the decision.
+  sources: [DOC-development-plan-processes-and-deliverables]
+  facts: [issues in GitHub, effect on safety]
+- id: Q-022
+  audience: auditor
+  question: Who approves a document change and where is that recorded?
+  answer: A second person reviews the pull request. The merge into main records the approval.
+  sources: [DOC-development-plan-documentation]
+  facts: [second person, records the approval]
