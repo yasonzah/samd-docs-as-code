@@ -5,8 +5,8 @@ install:
 render:
 	python scripts/samd.py render
 test:
-	python -m pytest -q tests/system --junitxml=build/junit.xml
-	python scripts/trace_results.py build/junit.xml build/trace-report.md
+	python -m pytest -q tests/system --junitxml=build/junit.xml; status=$$?; \
+	python scripts/trace_results.py build/junit.xml build/trace-report.md && exit $$status
 check: test
 	python -m pytest -q --ignore=tests/system
 	python scripts/samd.py check

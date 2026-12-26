@@ -56,6 +56,25 @@ flowchart LR
 
 ![Software architecture page with a diagram of five software items](docs/images/architecture.png)
 
+## A failed and a successful workflow
+
+[Pull request 7](https://github.com/yasonzah/samd-docs-as-code/pull/7) contains two deliberate defects and their correction.
+
+| Change | Tests | Traceability | Workflow |
+| --- | --- | --- | --- |
+| First version | Passed | Passed | [Successful](https://github.com/yasonzah/samd-docs-as-code/actions/runs/51986319017) |
+| `>=` becomes `>` in the comparison with the limit | 5 failed | Failed | [Failed](https://github.com/yasonzah/samd-docs-as-code/actions/runs/51986471763) |
+| The code is correct again, but the tests of TC-012 are deleted | Passed | Failed | [Failed](https://github.com/yasonzah/samd-docs-as-code/actions/runs/51986620823) |
+| The tests are back | Passed | Passed | [Successful](https://github.com/yasonzah/samd-docs-as-code/pull/7/checks) |
+
+The third row is the reason for the traceability check. All remaining tests pass, but a control for a possible stroke is no longer tested:
+
+```text
+[trace] TC-012 has no executed test. Affected: SRS-013, RISK-001
+```
+
+To repeat the demonstration, change `>=` to `>` in `cuffnote/flagging.py` and run `make test`.
+
 ## Design decisions
 
 - **Records instead of tables.** A YAML entry has a stable ID and a schema, so a script can check it and a reviewer sees a small diff.
