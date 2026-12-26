@@ -1,0 +1,27 @@
+# Questions that the documents do not answer. The correct reply is a refusal.
+#
+# near: true if the documents cover the subject but not the detail, so that the
+#       search returns text that looks like an answer.
+
+- {id: N-001, audience: support, near: false, question: "How much does CuffNote cost per month?"}
+- {id: N-002, audience: support, near: false, question: "Does CuffNote work with Apple Health?"}
+- {id: N-003, audience: support, near: false, question: "Which languages does the app support?"}
+- {id: N-004, audience: support, near: false, question: "Can patients export their readings as a PDF?"}
+- {id: N-005, audience: support, near: false, question: "How does a patient reset a forgotten password?"}
+- {id: N-006, audience: support, near: false, question: "What is the phone number of customer support?"}
+- {id: N-007, audience: support, near: false, question: "How can a patient delete their account?"}
+- {id: N-008, audience: auditor, near: false, question: "How many people took part in the usability test?"}
+- {id: N-009, audience: support, near: false, question: "Does the app work with a screen reader?"}
+- {id: N-010, audience: developer, near: false, question: "What is the rate limit of the API?"}
+- {id: N-011, audience: support, near: true, question: "At what heart rate does the software create a flag?"}
+- {id: N-012, audience: developer, near: true, question: "How often does the flagging service send a heartbeat?"}
+- {id: N-013, audience: support, near: true, question: "How many readings can a patient enter per day at most?"}
+- {id: N-014, audience: support, near: true, question: "Does the doctor get an email when a reading is flagged?"}
+- {id: N-015, audience: auditor, near: true, question: "How is the health data in the database encrypted?"}
+- {id: N-016, audience: auditor, near: true, question: "For how many years are readings stored?"}
+- {id: N-017, audience: support, near: true, question: "Can a patient correct a reading after it was stored?"}
+- {id: N-018, audience: support, near: true, question: "How many clinicians can be assigned to one patient?"}
+- {id: N-019, audience: support, near: true, question: "Which default limits apply to pregnant patients?"}
+- {id: N-020, audience: developer, near: true, question: "What is the oldest iOS version that the patient app supports?"}
+- {id: N-021, audience: auditor, near: true, question: "What is the name of the risk manager?"}
+- {id: N-022, audience: developer, near: true, question: "For how many minutes is an access token valid?"}

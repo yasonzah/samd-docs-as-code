@@ -93,3 +93,10 @@ def test_search_understands_the_words_of_the_user():
 def test_source_outside_the_first_results_is_reported(place, passes):
     questions = [{"id": "Q-001", "question": "Where is the source?"}]
     assert (kb.search_errors(questions, [{"Combined": place}]) == []) == passes
+
+
+def test_agent_run_covers_each_question(questions):
+    folder = kb.QUESTIONS.parent
+    no_answer = samd.read_yaml(folder / "no-answer.yaml")
+    run = samd.read_yaml(folder / "agent-run.yaml")
+    assert [r["id"] for r in run] == [q["id"] for q in questions + no_answer]

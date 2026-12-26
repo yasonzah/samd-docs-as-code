@@ -27,3 +27,4 @@ CuffNote collects blood pressure readings that adults with diagnosed hypertensio
 | [Automated checks](checks.md) | None |
 | [Knowledge base](knowledge-base.md) | None |
 | [MCP server](mcp-server.md) | None |
+| [Agent evaluation](agent-evaluation.md) | None |

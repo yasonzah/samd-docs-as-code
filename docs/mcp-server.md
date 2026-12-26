@@ -70,4 +70,4 @@ Restart the server after a change to the documents. Each result names the Git co
 
 - `check_answer` compares text. An exact quote can still be irrelevant to the question, or say the opposite of the statement. The agent judges the meaning.
 - The server cannot force an agent to call `check_answer`. It asks for the call in its instructions.
-- The tests cover the server and the rules for refusal. They do not run a language model, so they do not measure how often an agent refuses correctly.
+- The tests cover the server and the rules for refusal. They do not run a language model. The [agent evaluation](agent-evaluation.md) reports one manual run.
