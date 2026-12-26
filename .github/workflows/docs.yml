@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: docs-${{ github.ref }}
-  cancel-in-progress: true
+  # Do not stop a deployment that has started.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   VALE_VERSION: 3.32.0
@@ -103,3 +104,24 @@ jobs:
           name: knowledge-base
           path: build/knowledge-base
           retention-days: 14
+      - name: Package the site for GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  # Publishes the site only if every check passed on the main branch.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

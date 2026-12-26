@@ -1,5 +1,8 @@
 site_name: CuffNote documentation
 site_description: Training project for SaMD documentation as code
+site_url: https://yasonzah.github.io/samd-docs-as-code/
+repo_url: https://github.com/yasonzah/samd-docs-as-code
+repo_name: yasonzah/samd-docs-as-code
 theme:
   name: material
   features: [navigation.sections, content.code.copy]

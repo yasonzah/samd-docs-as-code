@@ -2,7 +2,9 @@
 
 [![Documentation](https://github.com/yasonzah/samd-docs-as-code/actions/workflows/docs.yml/badge.svg)](https://github.com/yasonzah/samd-docs-as-code/actions/workflows/docs.yml)
 
-This training project manages the documentation of a medical device as code. Requirements, risks, architecture, and test cases are YAML records. Each pull request checks them against rules based on IEC 62304 and ISO 14971, runs the test cases on a small demonstration of the software, and builds a website with the traceability matrix. The same records become a knowledge base for AI assistants, and reference questions check its search. AI agents read it through an MCP server.
+**[Open the documentation site](https://yasonzah.github.io/samd-docs-as-code/)**
+
+This training project manages the documentation of a medical device as code. Requirements, risks, architecture, and test cases are YAML records. Each pull request checks them against rules based on IEC 62304 and ISO 14971, runs the test cases on a small demonstration of the software, and builds a website with the traceability matrix. After a merge, the workflow publishes the website. The same records become a knowledge base for AI assistants, and reference questions check its search. AI agents read it through an MCP server.
 
 The device is CuffNote, a blood pressure diary that flags high readings for the clinician. CuffNote is fictional. Do not use this repository for patient care or as evidence of conformity.
 
@@ -30,7 +32,7 @@ flowchart LR
   check --> pages["Generated pages<br/>docs/generated/"]
   pages --> vale["Language rules<br/>Vale"]
   plans --> vale
-  vale --> site["Website<br/>MkDocs"]
+  vale --> site["Website<br/>MkDocs and GitHub Pages"]
   check --> kb["Knowledge base<br/>scripts/kb.py"]
   questions["Reference questions<br/>knowledge-base/"] --> search["Search check"]
   kb --> search
