@@ -44,8 +44,11 @@ def test_reading_in_kpa_is_rejected(system):
 
 
 @pytest.mark.tc("TC-004")
-def test_reading_for_another_patient_is_rejected(system):
-    assert system.send(token="patient", patient=OTHER_PATIENT).status_code == 403
+@pytest.mark.parametrize("token, patient", [
+    ("patient", OTHER_PATIENT),
+    ("clinician", PATIENT)])  # An assigned clinician reads data, but enters none.
+def test_reading_for_another_patient_is_rejected(system, token, patient):
+    assert system.send(token=token, patient=patient).status_code == 403
     assert system.readings(PATIENT, "patient") == []
     assert system.readings(OTHER_PATIENT, "other-patient") == []
 
