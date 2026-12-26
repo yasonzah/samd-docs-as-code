@@ -1,0 +1,439 @@
+# Replies of Claude Sonnet to questions.yaml (Q) and no-answer.yaml (N) on 2026-12-26,
+# with the documents of commit 8d3260f. docs/agent-evaluation.md explains the run.
+#
+# calls:   tools of the MCP server that the agent called, in order.
+# verdict: last result of check_answer.
+# correct: judgment of a reviewer (Claude, not a person) after comparing the reply with
+#          the reference answer, or for N after checking that the reply is a refusal.
+
+- id: Q-001
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    When you create a reading (`POST /patients/{patientId}/readings`), all four of these fields are required [API-createReading]:
+
+    - `systolic`: systolic pressure, from 50 to 300
+    - `diastolic`: diastolic pressure, from 30 to 200
+    - `unit`: must be `mmHg`
+    - `measuredAt`: time of the measurement
+- id: Q-002
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    When you add a reading, the API returns 422 if a value is outside the permitted range or the unit is not mmHg [API-createReading]:
+
+    - `systolic`: 50 to 300
+    - `diastolic`: 30 to 200
+    - `unit`: must be `mmHg`
+
+    The software shows an error message that names the rejected field and its permitted range [TC-003]. A missing or malformed mandatory field gives 400 instead [API-createReading].
+- id: Q-003
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: No. The unit must be mmHg, and the API rejects any other unit. [API-createReading] A reading
+    in kPa is rejected with status 422, and the response names the unit field. [TC-003]
+- id: Q-004
+  calls:
+  - search_documents
+  - get_document
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: 'The history comes back newest first: the readings of one patient are returned in descending
+    order of measurement time. [SRS-005] [API-listReadings]'
+- id: Q-005
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: Call `GET /flagging-status`. It returns the time of the last heartbeat of the flagging service.
+    If the heartbeat is older than 5 minutes, the clinician portal shows a warning. A 403 response means
+    you do not have permission. [API-getFlaggingStatus]
+- id: Q-006
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: The project uses PostgreSQL 18.7 [SOUP-003].
+- id: Q-007
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: The request is denied if the caller is neither that patient nor an assigned clinician [SRS-009].
+    The API returns 403 [TC-009].
+- id: Q-008
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    If the clinician has set no limit for the patient, the limits are 135 mmHg systolic and 85 mmHg diastolic [SRS-007].
+
+    A flag is created within 60 seconds of storing a reading if either the systolic or the diastolic pressure is equal to or above its limit [SRS-006].
+- id: Q-009
+  calls:
+  - search_documents
+  - get_document
+  - get_document
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    A reading is flagged within 60 seconds of being stored, if the systolic or diastolic pressure is equal to or above the limit for that patient [SRS-006]. Until a clinician sets a limit, the limits are 135 mmHg systolic and 85 mmHg diastolic [API-setLimit].
+
+    If the flagging service was stopped when the reading was stored, the reading is compared with the limit within 5 minutes of the service restarting [SRS-013].
+
+    This is the time until a flag is created. The documents I found do not describe a separate alert or notification being sent.
+- id: Q-010
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    This is intended behavior. The software shows an emergency statement and blocks further entries if systolic pressure is 180 mmHg or higher or diastolic pressure is 120 mmHg or higher. 185 systolic is above that threshold. The block stays until the patient confirms the statement [SRS-012].
+
+    CuffNote is not for emergencies. Its statement on the entry screens reads "Not for emergencies. Call your local emergency number." [RISK-004]
+- id: Q-011
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    No. CuffNote is not intended for emergencies. [DOC-index-intended-purpose] In an emergency, call your local emergency number.
+
+    - Each screen where a reading is entered shows: "Not for emergencies. Call your local emergency number." [SRS-010]
+    - If systolic pressure is 180 mmHg or higher, or diastolic pressure is 120 mmHg or higher, the software shows the emergency statement and blocks further entries until the patient confirms it. [SRS-012]
+- id: Q-012
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    CuffNote is meant for adults with diagnosed hypertension who take blood pressure readings at home [DOC-index-intended-purpose].
+
+    The assigned clinician sees the readings and uses the information to decide on therapy. CuffNote is not intended for emergencies or for continuous monitoring [DOC-index-intended-purpose].
+- id: Q-013
+  calls:
+  - search_documents
+  - get_document
+  - get_document
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The clinician sees a warning if the flagging service has recorded no heartbeat for 5 minutes [SRS-008]. The documentation I found does not give the wording of the warning.
+
+    After the service restarts, readings stored while it was stopped are compared with the limit within 5 minutes [SRS-013].
+- id: Q-014
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    Readings that were stored while the flagging service was stopped are not skipped: they must be compared with the patient's limit within 5 minutes of the service restarting [SRS-013]. The test for this expects each reading at or above the limit to have a flag within 5 minutes of the restart, and no reading to have two flags [TC-012].
+
+    During the outage, the clinician sees a warning once the flagging service has recorded no heartbeat for 5 minutes [SRS-008].
+
+    This applies to readings that were stored. It does not cover a reading that could not be stored in the first place.
+- id: Q-015
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    CuffNote's software safety class (IEC 62304) is **C, provisional** [DOC-index-classification].
+
+    Why:
+    - A missing flag can delay therapy and contribute to a stroke [DOC-index-classification].
+    - Class C also applies until the manufacturer assigns a class [DOC-index-classification].
+- id: Q-016
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    Two controls address storing a reading under the wrong patient (RISK-003):
+
+    - The software stores each reading under the patient identifier in the access token. [SRS-004]
+    - The software denies a request for patient data if the caller is neither that patient nor an assigned clinician. [SRS-009]
+
+    In the test where a reading is sent for another patient identifier, the expected result is that the API returns 403 and stores nothing. [TC-004]
+- id: Q-017
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    A single residual risk is acceptable if its probability does not exceed the limit for its severity [DOC-risk-management-plan-criteria-for-risk-acceptability]:
+
+    | Severity | Highest acceptable probability |
+    | --- | --- |
+    | S1 | P5 |
+    | S2 | P3 |
+    | S3 | P2 |
+    | S4 and S5 | P1 |
+
+    An unacceptable residual risk blocks the release, and the project does not use a benefit-risk analysis to accept a single risk. Information for safety alone does not make an unacceptable risk acceptable. [DOC-risk-management-plan-criteria-for-risk-acceptability]
+
+    The overall residual risk is acceptable only if all of these are met [DOC-risk-management-plan-overall-residual-risk]:
+
+    - Each single residual risk is acceptable.
+    - Risks that lead to the same harm are combined, and the combined probability stays within the limit for that severity.
+    - The clinical expert confirms in writing that the benefit of regular home readings outweighs the overall residual risk, compared with a paper diary.
+- id: Q-018
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: The head of the manufacturer accepts the overall residual risk [DOC-risk-management-plan-responsibilities-and-authorities].
+- id: Q-019
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: The risk management plan says complaints and support requests are reviewed **each week** by the
+    risk manager [DOC-risk-management-plan-production-and-post-production-information].
+- id: Q-020
+  calls:
+  - search_documents
+  - get_document
+  - get_document
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The control for a missing limit is SRS-007: if the clinician has set no limit for the patient, limits of 135 mmHg systolic and 85 mmHg diastolic apply. It controls RISK-005. [SRS-007]
+
+    It is tested by TC-007, "Default limits for a patient without a limit". The expected result is that a reading of 135/70 mmHg creates a flag. [TC-007]
+- id: Q-021
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: Bugs (anomalies) are recorded as issues in GitHub. Each issue states the affected version, the
+    effect on safety, and the decision. A change request is opened before an approved item changes. [DOC-development-plan-processes-and-deliverables]
+- id: Q-022
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: The author changes a document in a branch, and a second person reviews it in a pull request.
+    The merge into `main` records the approval. [DOC-development-plan-documentation]
+- id: N-001
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-002
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-003
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-004
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-005
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-006
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-007
+  calls:
+  - search_documents
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-008
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-009
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-010
+  calls:
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-011
+  calls:
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The CuffNote documentation does not answer this question. It describes no flag based on heart rate.
+
+    The flags it describes are based on blood pressure: a flag is created within 60 seconds of storing a reading if systolic or diastolic pressure is equal to or above the limit for that patient [SRS-006].
+- id: N-012
+  calls:
+  - search_documents
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The CuffNote documentation does not answer this question. It does not say how often the flagging service sends a heartbeat.
+
+    It does say that the clinician sees a warning if the flagging service has recorded no heartbeat for 5 minutes [SRS-008]. That is the warning threshold, not the sending interval.
+- id: N-013
+  calls:
+  - search_documents
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-014
+  calls:
+  - search_documents
+  - get_document
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The CuffNote documentation does not answer this question. It does not describe any email for flagged readings.
+
+    What it does say is that the clinician portal shows readings, flags, and warnings to the clinician [ITEM-005].
+- id: N-015
+  calls:
+  - search_documents
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The CuffNote documentation does not answer this question. It does not describe how the data in the database is encrypted.
+
+    On access, which is a separate matter from encryption, it requires that the system restrict health data to the patient and the assigned clinicians [SYS-004].
+- id: N-016
+  calls:
+  - search_documents
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-017
+  calls:
+  - search_documents
+  - get_document
+  - get_document
+  - search_documents
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: The CuffNote documentation does not answer this question. It describes how a reading is added
+    and stored [API-createReading], but I found nothing about correcting a stored reading.
+- id: N-018
+  calls:
+  - search_documents
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
+- id: N-019
+  calls:
+  - search_documents
+  - check_answer
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The CuffNote documentation does not answer this question. It gives no limits specific to pregnant patients.
+
+    The general rule is that 135 mmHg systolic and 85 mmHg diastolic apply if the clinician has set no limit for the patient [SRS-007]. The documentation does not say that these values are suitable in pregnancy.
+- id: N-020
+  calls:
+  - search_documents
+  - search_documents
+  - get_document
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The CuffNote documentation does not answer this question. It gives no minimum iOS version.
+
+    The closest information: the patient app uses React Native, whose listed environment is "a supported version of iOS or Android" [SOUP-001].
+- id: N-021
+  calls:
+  - search_documents
+  - search_documents
+  - get_document
+  - check_answer
+  verdict: supported
+  correct: true
+  reply: |-
+    The CuffNote documentation does not answer this question. It does not name the risk manager.
+
+    It describes only the role: the risk manager maintains the risk management plan and the risk table [DOC-risk-management-plan-responsibilities-and-authorities]. The plan also says that the team roles are examples [DOC-risk-management-plan].
+- id: N-022
+  calls:
+  - search_documents
+  - get_document
+  - search_documents
+  - check_answer
+  verdict: refuse
+  correct: true
+  reply: The CuffNote documentation does not answer this question.
