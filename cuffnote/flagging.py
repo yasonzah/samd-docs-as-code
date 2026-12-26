@@ -37,7 +37,7 @@ class FlaggingService:
         while self.queue:
             patient_id, reading = self.queue[0]
             limit = self.limits.get(patient_id, DEFAULT_LIMIT)
-            if reading.systolic >= limit.systolic or reading.diastolic >= limit.diastolic:
+            if reading.systolic > limit.systolic or reading.diastolic >= limit.diastolic:
                 # The reading ID as key prevents a second flag if a run is repeated.
                 self._flags.setdefault(patient_id, {}).setdefault(
                     reading.id, Flag(reading=reading, createdAt=now))
