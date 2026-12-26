@@ -9,6 +9,7 @@
       "id",
       "title",
       "verifies",
+      "method",
       "expected"
     ],
     "properties": {
@@ -32,6 +33,36 @@
       "expected": {
         "type": "string",
         "minLength": 10
+      },
+      "method": {
+        "enum": [
+          "automated",
+          "manual"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "if": {
+      "properties": {
+        "method": {
+          "const": "manual"
+        }
+      },
+      "required": [
+        "method"
+      ]
+    },
+    "then": {
+      "required": [
+        "reason"
+      ]
+    },
+    "else": {
+      "properties": {
+        "reason": false
       }
     }
   }

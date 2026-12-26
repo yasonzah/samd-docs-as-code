@@ -75,6 +75,13 @@ CASES = {
         edit(ITEM, 4, safety_class="B"), "[class] ITEM-005 is below class C"),
     "no item with system class": (
         lambda d: [i.update(safety_class="B") for i in d[ITEM]], "[class] no software item"),
+    "missing source file": (
+        lambda d: d["source"].remove("cuffnote/portal.py"),
+        "[link] ITEM-005 refers to missing file cuffnote/portal.py"),
+    "source file without item": (
+        lambda d: d["source"].add("cuffnote/new.py"), "[coverage] cuffnote/new.py"),
+    "test case without method": (lambda d: d[TC][0].pop("method"), "[schema]"),
+    "manual test case without reason": (edit(TC, 0, method="manual"), "[schema]"),
     "SOUP version is a range": (edit(SOUP, 0, version=">=0.80"), "[schema]"),
     "plan section missing": (
         edit_plan(lambda t: t.replace("## Integration\n", "")),

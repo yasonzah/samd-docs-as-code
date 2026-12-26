@@ -1,6 +1,6 @@
 # Risk management plan
 
-This plan covers risk management for CuffNote (ISO 14971:2019, clause 4.4). CuffNote is fictional, so nobody has carried out the reviews, tests, and data collection that the plan describes. The team roles are examples.
+This plan covers risk management for CuffNote (ISO 14971:2019, clause 4.4). CuffNote is fictional, so nobody has carried out the reviews and the data collection that the plan describes. The automated tests run only on a demonstration. The team roles are examples.
 
 ## Scope
 

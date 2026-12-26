@@ -4,6 +4,7 @@
   purpose: TODO what the item is responsible for
   safety_class: C                 # Not above the class of the software system.
   implements: [SRS-000]           # At least one software requirement.
+  source: [cuffnote/todo.py]      # Files that implement the item.
   interfaces:                     # Optional. Omit if the item calls no other item.
     - {to: ITEM-000, description: TODO protocol and data}
   soup: [SOUP-000]                # Optional.

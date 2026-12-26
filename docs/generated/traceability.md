@@ -38,19 +38,19 @@ This page links system requirements, software requirements, software items, API 
 
 ## Test cases
 
-Each test case is a specification. No test has been executed.
+The tests in `tests/system/` execute each automated test case on the demonstration in `cuffnote/`. The report of each pull request shows the results. A manual test case has no result yet.
 
-| ID | Title | Expected result |
-| --- | --- | --- |
-| TC-001 | Reading with a missing mandatory field is rejected | The API returns 400 and stores nothing. |
-| TC-002 | Boundary values of systolic and diastolic pressure | Values 50, 300, 30, and 200 are accepted. Values 49, 301, 29, and 201 return 422 with the field name and range. |
-| TC-003 | Reading in kPa is rejected | The API returns 422 and names the unit field. |
-| TC-004 | Reading sent for another patient identifier | The API returns 403 and stores nothing. |
-| TC-005 | Order of readings with unordered input | The newest measurement time comes first. |
-| TC-006 | Flag at the limit and one unit below the limit | A flag appears within 60 seconds at the limit. No flag appears one unit below it. |
-| TC-007 | Default limits for a patient without a limit | A reading of 135/70 mmHg creates a flag. |
-| TC-008 | Flagging service stopped for 5 minutes | The clinician sees the warning. |
-| TC-009 | Clinician without assignment requests readings | The API returns 403. |
-| TC-010 | Emergency statement on the entry screens | The exact statement is visible without scrolling. |
-| TC-011 | Emergency statement at 180/70 mmHg and 130/120 mmHg | The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg. |
-| TC-012 | Readings stored while the flagging service is stopped | Each reading at or above the limit has a flag within 5 minutes of the restart. No reading has two flags. |
+| ID | Title | Method | Expected result |
+| --- | --- | --- | --- |
+| TC-001 | Reading with a missing mandatory field is rejected | Automated | The API returns 400 and stores nothing. |
+| TC-002 | Boundary values of systolic and diastolic pressure | Automated | Values 50, 300, 30, and 200 are accepted. Values 49, 301, 29, and 201 return 422 with the field name and range. |
+| TC-003 | Reading in kPa is rejected | Automated | The API returns 422 and names the unit field. |
+| TC-004 | Reading sent for another patient identifier | Automated | The API returns 403 and stores nothing. |
+| TC-005 | Order of readings with unordered input | Automated | The newest measurement time comes first. |
+| TC-006 | Flag at the limit and one unit below the limit | Automated | A flag appears within 60 seconds at the limit. No flag appears one unit below it. |
+| TC-007 | Default limits for a patient without a limit | Automated | A reading of 135/70 mmHg creates a flag. |
+| TC-008 | Flagging service stopped for 5 minutes | Automated | The clinician sees the warning. |
+| TC-009 | Clinician without assignment requests readings | Automated | The API returns 403. |
+| TC-010 | Emergency statement on the entry screens | Manual | The exact statement is visible without scrolling. |
+| TC-011 | Emergency statement at 180/70 mmHg and 130/120 mmHg | Automated | The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg. |
+| TC-012 | Readings stored while the flagging service is stopped | Automated | Each reading at or above the limit has a flag within 5 minutes of the restart. No reading has two flags. |
