@@ -10,8 +10,8 @@ CuffNote collects blood pressure readings that adults with diagnosed hypertensio
 
 | Scheme | Class | Reason |
 | --- | --- | --- |
-| IEC 62304:2006+A1:2015, clause 4.3 | C, provisional | A missing flag can delay therapy and contribute to a stroke. Class C also applies until the manufacturer assigns a class. |
-| Regulation (EU) 2017/745, Annex VIII, Rule 11 | IIa, provisional | The information drives clinical management of a serious condition (MDCG 2019-11 classification table). |
+| Software safety class (IEC 62304:2006+A1:2015, clause 4.3) | C, provisional | A missing flag can delay therapy and contribute to a stroke. Class C also applies until the manufacturer assigns a class. |
+| Medical device class (Regulation (EU) 2017/745, Annex VIII, Rule 11) | IIa, provisional | The information drives clinical management of a serious condition (MDCG 2019-11 classification table). |
 
 ## Documents
 
@@ -25,3 +25,4 @@ CuffNote collects blood pressure readings that adults with diagnosed hypertensio
 | [Traceability matrix](generated/traceability.md) | IEC 62304, clauses 5.1.1 and 7.3.3 |
 | [API reference](api/index.md) | None |
 | [Automated checks](checks.md) | None |
+| [Knowledge base](knowledge-base.md) | None |

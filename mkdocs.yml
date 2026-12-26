@@ -14,6 +14,7 @@ nav:
   - Traceability matrix: generated/traceability.md
   - API reference: api/index.md
   - Automated checks: checks.md
+  - Knowledge base: knowledge-base.md
 markdown_extensions:
   - pymdownx.superfences:
       custom_fences:

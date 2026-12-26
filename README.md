@@ -2,7 +2,7 @@
 
 [![Documentation](https://github.com/yasonzah/samd-docs-as-code/actions/workflows/docs.yml/badge.svg)](https://github.com/yasonzah/samd-docs-as-code/actions/workflows/docs.yml)
 
-This training project manages the documentation of a medical device as code. Requirements, risks, architecture, and test cases are YAML records. Each pull request checks them against rules based on IEC 62304 and ISO 14971, and builds a website with the traceability matrix.
+This training project manages the documentation of a medical device as code. Requirements, risks, architecture, and test cases are YAML records. Each pull request checks them against rules based on IEC 62304 and ISO 14971, and builds a website with the traceability matrix. The same records become a knowledge base for AI assistants, and reference questions check its search.
 
 The device is CuffNote, a blood pressure diary that flags high readings for the clinician. CuffNote is fictional. Do not use this repository for patient care or as evidence of conformity.
 
@@ -28,6 +28,9 @@ flowchart LR
   pages --> vale["Language rules<br/>Vale"]
   plans --> vale
   vale --> site["Website<br/>MkDocs"]
+  check --> kb["Knowledge base<br/>scripts/kb.py"]
+  questions["Reference questions<br/>knowledge-base/"] --> search["Search check"]
+  kb --> search
 ```
 
 ![Traceability matrix that links system requirements, software requirements, software items, API operations, test cases, and risks](docs/images/traceability.png)
@@ -44,6 +47,7 @@ flowchart LR
 | Traceability matrix | [traceability.md](docs/generated/traceability.md) | IEC 62304, 5.1.1 and 7.3.3 |
 | API description | [`openapi.yaml`](openapi/openapi.yaml) | OpenAPI 3.1 |
 | List of automated checks | [checks.md](docs/checks.md) | Both |
+| Knowledge base and search check | [knowledge-base.md](docs/knowledge-base.md) | None |
 
 ![Software architecture page with a diagram of five software items](docs/images/architecture.png)
 
@@ -52,12 +56,15 @@ flowchart LR
 - **Records instead of tables.** A YAML entry has a stable ID and a schema, so a script can check it and a reviewer sees a small diff.
 - **Generated pages in the repository.** A pull request shows the effect of a change on the documents. A check fails if the pages are out of date.
 - **Tests for the checks.** Each test breaks one valid record and expects an error, so a check that stops working is noticed.
+- **Records as chunks.** Each record becomes one chunk with its links to requirements, risks, and tests, so an AI assistant can cite an exact source.
+- **Search check without an API key.** The embedding model runs in the workflow, so each pull request can run the check at no cost.
 - **MkDocs with few plugins.** Material for MkDocs receives critical fixes until May 2027. The same configuration builds with its successor, Zensical.
 
 ## Limits
 
 - The checks prove that the records are complete and consistent. They do not prove that a requirement or a risk estimate is correct.
 - No CuffNote software exists. The test cases are specifications, and nobody has executed them.
+- The search check covers finding the source. No language model writes answers in this repository.
 - The safety class (C) and the MDR class (IIa) are provisional.
 - The repository covers a part of IEC 62304 and ISO 14971. Detailed design, release, maintenance, and problem resolution records are missing.
 
@@ -68,7 +75,9 @@ You need Python 3.12 or later, Node.js 22 or later, and [Vale](https://vale.sh) 
 1. Run `make install`.
 2. Edit a file in `data/`. The files in `templates/` contain empty entries with comments.
 3. Run `make render` to update the generated pages.
-4. Run `make all` to run the checks and build the site in `site/`.
+4. Run `make all` to run the checks, build the knowledge base in `build/`, and build the site in `site/`.
+
+To try the search, run `python scripts/kb.py search "Can I submit values in kPa?"`. The first run downloads an embedding model of 80 MB.
 
 ## Structure
 
@@ -81,6 +90,8 @@ You need Python 3.12 or later, Node.js 22 or later, and [Vale](https://vale.sh) 
 | `docs/` | Website pages. The script writes `docs/generated/`. |
 | `styles/` | Vale rules |
 | `scripts/samd.py` | Checks and page generator |
+| `scripts/kb.py` | Knowledge base, search, and search check |
+| `knowledge-base/` | Reference questions and answers |
 | `tests/` | Tests of the checks |
 
 ## Standards

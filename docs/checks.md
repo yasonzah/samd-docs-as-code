@@ -20,6 +20,8 @@ Each pull request runs these checks. A failed check fails the workflow.
 | Generated pages | Pages that do not match the records | Project rule |
 | Language | Vague words, wrong modal verbs, inconsistent terms, and spelling | Project rule |
 | Site | Broken links between pages | Project rule |
+| Reference answers | Answers in the [knowledge base](knowledge-base.md) that no longer match the documents | Project rule |
+| Search | Reference questions that no longer find the correct source | Project rule |
 
 ## Limits of the checks
 
