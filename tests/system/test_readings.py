@@ -80,6 +80,6 @@ def test_only_the_assigned_clinician_sets_the_limit(system, token):
     limit = {"systolic": 299, "diastolic": 199}
     response = system.client(token).put(f"/patients/{PATIENT}/limit", json=limit)
     assert response.status_code == 403
-    system.send(systolic=135)
+    system.send(systolic=160)  # Above the default limit, below the refused one.
     system.advance(60)
     assert len(system.flags()) == 1
