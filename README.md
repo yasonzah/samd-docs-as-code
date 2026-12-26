@@ -55,7 +55,7 @@ flowchart LR
 | API description | [`openapi.yaml`](openapi/openapi.yaml) | OpenAPI 3.1 |
 | List of automated checks | [checks.md](docs/checks.md) | Both |
 | Knowledge base and search check | [knowledge-base.md](docs/knowledge-base.md) | None |
-| MCP server for AI agents | [mcp-server.md](docs/mcp-server.md) | None |
+| MCP server for AI agents | [MCP server page](docs/mcp-server.md) | None |
 
 ![Software architecture page with a diagram of five software items](docs/images/architecture.png)
 
