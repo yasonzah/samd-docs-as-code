@@ -47,17 +47,30 @@ For example, an agent states that the default limit is 140 mmHg and quotes `SRS-
 
 ## Connection
 
-Install the packages with `make install` first. The first search downloads the embedding model of 80 MB. To download it before you connect, run `python scripts/kb.py search "limit"`.
+The server needs Python 3.12 or later. On macOS, the command `python` is often missing, and `python3` can be an older version. Run `python3 --version` to check it. If the version is older, use the command of a later version in step 1, such as `python3.13`.
 
-For Claude Code, start `claude` in the repository, in a terminal where `python` has these packages. The file `.mcp.json` describes the server, and Claude Code asks for approval before it starts the server.
+1. Create a virtual environment in the repository: `python3 -m venv .venv`.
+2. Activate it: `source .venv/bin/activate`. The command `python` now starts the Python of this environment.
+3. Install the packages: `python -m pip install -r requirements.txt`. The server does not need Node.js or the browser that `make install` adds.
+4. Download the embedding model of 80 MB: `python scripts/kb.py search "limit"`. Without this step, the first search of the agent downloads it.
 
-For another MCP client, use this command with the full path of the repository:
+For Claude Code, start `claude` in the repository, in the terminal where the environment is active. The file `.mcp.json` describes the server, and Claude Code asks for approval before it starts the server. The command `/mcp` shows if the server is connected. If the environment is not active, the connection fails.
+
+To connect without an active environment, register the server once with full paths. Run this command in the repository:
+
+```bash
+claude mcp add --scope local cuffnote-docs -- "$PWD/.venv/bin/python" "$PWD/scripts/mcp_server.py"
+```
+
+Claude Code then uses this entry in place of `.mcp.json` when you start it in this repository. It can warn that the server is defined in two scopes. Ignore this warning, and do not remove the project entry, because that changes `.mcp.json`.
+
+For another MCP client, use this configuration with the full path of the repository:
 
 ```json
 {
   "mcpServers": {
     "cuffnote-docs": {
-      "command": "python",
+      "command": "/path/to/samd-docs-as-code/.venv/bin/python",
       "args": ["/path/to/samd-docs-as-code/scripts/mcp_server.py"]
     }
   }
