@@ -25,6 +25,7 @@ Each pull request runs these checks. A failed check fails the workflow.
 | Site | Broken links between pages | Project rule |
 | Reference answers | Answers in the [knowledge base](knowledge-base.md) that no longer match the documents | Project rule |
 | Search | Reference questions that no longer find the correct source | Project rule |
+| Agent answers | An [MCP server](mcp-server.md) that accepts a statement without an exact quote from the documents | Project rule |
 
 ## Path from a risk to a test result
 

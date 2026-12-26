@@ -2,7 +2,7 @@
 
 [![Documentation](https://github.com/yasonzah/samd-docs-as-code/actions/workflows/docs.yml/badge.svg)](https://github.com/yasonzah/samd-docs-as-code/actions/workflows/docs.yml)
 
-This training project manages the documentation of a medical device as code. Requirements, risks, architecture, and test cases are YAML records. Each pull request checks them against rules based on IEC 62304 and ISO 14971, runs the test cases on a small demonstration of the software, and builds a website with the traceability matrix. The same records become a knowledge base for AI assistants, and reference questions check its search.
+This training project manages the documentation of a medical device as code. Requirements, risks, architecture, and test cases are YAML records. Each pull request checks them against rules based on IEC 62304 and ISO 14971, runs the test cases on a small demonstration of the software, and builds a website with the traceability matrix. The same records become a knowledge base for AI assistants, and reference questions check its search. AI agents read it through an MCP server.
 
 The device is CuffNote, a blood pressure diary that flags high readings for the clinician. CuffNote is fictional. Do not use this repository for patient care or as evidence of conformity.
 
@@ -34,6 +34,8 @@ flowchart LR
   check --> kb["Knowledge base<br/>scripts/kb.py"]
   questions["Reference questions<br/>knowledge-base/"] --> search["Search check"]
   kb --> search
+  kb --> server["MCP server<br/>scripts/mcp_server.py"]
+  server --> agent["AI agent"]
 ```
 
 ![Traceability matrix that links system requirements, software requirements, software items, API operations, test cases, and risks](docs/images/traceability.png)
@@ -53,6 +55,7 @@ flowchart LR
 | API description | [`openapi.yaml`](openapi/openapi.yaml) | OpenAPI 3.1 |
 | List of automated checks | [checks.md](docs/checks.md) | Both |
 | Knowledge base and search check | [knowledge-base.md](docs/knowledge-base.md) | None |
+| MCP server for AI agents | [MCP server page](docs/mcp-server.md) | None |
 
 ![Software architecture page with a diagram of five software items](docs/images/architecture.png)
 
@@ -91,13 +94,14 @@ To try the screen, run `make demo` and open the address that it prints.
 - **Tests for the checks.** Each test breaks one valid record and expects an error, so a check that stops working is noticed.
 - **Records as chunks.** Each record becomes one chunk with its links to requirements, risks, and tests, so an AI assistant can cite an exact source.
 - **Search check without an API key.** The embedding model runs in the workflow, so each pull request can run the check at no cost.
+- **Proof before an answer.** Search scores do not show whether the documents answer a question. The MCP server therefore checks an exact quote for each statement, and tells the agent to refuse if there is none.
 - **MkDocs with few plugins.** Material for MkDocs receives critical fixes until May 2027. The same configuration builds with its successor, Zensical.
 
 ## Limits
 
 - The checks prove that the records are complete and consistent. They do not prove that a requirement or a risk estimate is correct.
 - `cuffnote/` is a demonstration with data in memory. It has no database and no identity provider. The entry screen is a web page in place of the React Native app from the SOUP list, and the clinician portal has no screen. The browser tests use the window sizes of phones, but no real phone.
-- The search check covers finding the source. No language model writes answers in this repository.
+- The search check covers finding the source. The MCP server checks quotes. No workflow runs a language model, so the quality of an agent's answers is not measured.
 - The safety class (C) and the MDR class (IIa) are provisional.
 - The repository covers a part of IEC 62304 and ISO 14971. Detailed design, release, maintenance, and problem resolution records are missing.
 
@@ -113,6 +117,8 @@ You need Python 3.12 or later, Node.js 22 or later, and [Vale](https://vale.sh) 
 
 To try the search, run `python scripts/kb.py search "Can I submit values in kPa?"`. The first run downloads an embedding model of 80 MB.
 
+To connect an AI agent, see [MCP server](docs/mcp-server.md). Claude Code finds the server in `.mcp.json`.
+
 ## Structure
 
 | Path | Content |
@@ -127,6 +133,7 @@ To try the search, run `python scripts/kb.py search "Can I submit values in kPa?
 | `scripts/samd.py` | Checks and page generator |
 | `scripts/trace_results.py` | Traceability from test results to requirements and risks |
 | `scripts/kb.py` | Knowledge base, search, and search check |
+| `scripts/mcp_server.py` | MCP server for AI agents |
 | `knowledge-base/` | Reference questions and answers |
 | `tests/` | Tests of the checks. `tests/system/` contains the test cases of CuffNote. |
 

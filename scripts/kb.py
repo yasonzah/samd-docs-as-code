@@ -187,10 +187,11 @@ have he her his how i if in into is it its me my no not of on one or our she so 
 them then there these they this those to under until was we were what when where which who whose why
 will with would you your""".split())
 STEMMER = stemmer("english")
+WORD = re.compile(r"[a-z]+-[0-9]{3}\b|[a-z]+|[0-9]+(?:\.[0-9]+)*")
 
 
 def words(text):
-    found = re.findall(r"[a-z]+-[0-9]{3}\b|[a-z]+|[0-9]+(?:\.[0-9]+)*", text.lower())
+    found = WORD.findall(text.lower())
     return STEMMER.stemWords([w for w in found if w not in STOP_WORDS])
 
 
@@ -256,10 +257,20 @@ class Index:
                 word: math.log(1 + (len(counts) - frequency[word] + 0.5) / (frequency[word] + 0.5))
                 * n * (k1 + 1) / (n + norm) for word, n in count.items()}
 
-    def rankings(self, question):
-        """Return the chunk IDs for each method, best first."""
+    def translate(self, question):
         for pattern, preferred in self.terms:
             question = pattern.sub(preferred, question)
+        return question
+
+    def unknown_words(self, question):
+        """Return the words of the question that occur in no chunk, as the user wrote them."""
+        known = {word for weights in self.weights.values() for word in weights}
+        found = WORD.findall(self.translate(question).lower())
+        return list(dict.fromkeys(w for w in found if words(w) and not known & set(words(w))))
+
+    def rankings(self, question):
+        """Return the chunk IDs for each method, best first."""
+        question = self.translate(question)
         asked, vector = set(words(question)), self.embed(question)
         by_words = {id: sum(w.get(word, 0) for word in asked) for id, w in self.weights.items()}
         by_meaning = {id: float(v @ vector) for id, v in self.vectors.items()}
