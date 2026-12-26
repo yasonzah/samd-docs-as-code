@@ -1,7 +1,10 @@
-.PHONY: install render test check kb api site all
+.PHONY: demo install render test check kb api site all
 install:
 	python -m pip install -r requirements.txt
+	python -m playwright install --only-shell chromium
 	npm ci
+demo:
+	python -m cuffnote
 render:
 	python scripts/samd.py render
 test:

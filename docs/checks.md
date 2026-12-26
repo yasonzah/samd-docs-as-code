@@ -42,6 +42,6 @@ A test case with the method "manual" states why no automated test exists. It app
 
 ## Limits of the checks
 
-The checks prove that records are complete and consistent. They do not prove that a requirement is correct, or that a risk estimate is realistic. A passed test applies to the demonstration in `cuffnote/`, which has no database, no identity provider, and no graphical screens. The time in the tests is simulated. A qualified person reviews the content.
+The checks prove that records are complete and consistent. They do not prove that a requirement is correct, or that a risk estimate is realistic. A passed test applies to the demonstration in `cuffnote/`, which has no database and no identity provider. The time in the tests is simulated. The browser tests run in Chromium with the window sizes of phones, but not on a real phone. A qualified person reviews the content.
 
 The safety class check is stricter than the standard. IEC 62304 permits a lower class if risk control measures outside the software reduce the risk.
