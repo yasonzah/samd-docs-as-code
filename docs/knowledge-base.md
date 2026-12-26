@@ -48,6 +48,6 @@ The workflow summary shows the place of the correct source for each question. It
 ## Limits of the knowledge base
 
 - The check covers the search. It does not check an answer that a language model writes.
-- The search returns five chunks for each question, even if the documents contain no answer. The scores do not separate these cases reliably, so the assistant that uses the chunks decides when to refuse.
+- The search returns five chunks for each question, even if the documents contain no answer. The scores do not separate these cases reliably, so the assistant that uses the chunks decides when to refuse. The [MCP server](mcp-server.md) helps with this decision.
 - The questions were also used to adjust the search. The result shows that a change breaks nothing, but it does not predict the quality for new questions.
 - The vectors cover the first 256 tokens of a chunk. BM25 covers the full text.

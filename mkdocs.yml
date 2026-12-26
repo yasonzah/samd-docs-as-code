@@ -15,6 +15,7 @@ nav:
   - API reference: api/index.md
   - Automated checks: checks.md
   - Knowledge base: knowledge-base.md
+  - MCP server: mcp-server.md
 markdown_extensions:
   - pymdownx.superfences:
       custom_fences:

@@ -24,3 +24,5 @@ Ramírez
 iOS
 HTTPS
 Git
+MCP
+Claude
