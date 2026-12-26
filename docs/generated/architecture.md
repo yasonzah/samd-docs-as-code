@@ -44,11 +44,11 @@ flowchart LR
 
 ## Source files
 
-The files are a demonstration with data in memory and without graphical screens.
+The files are a demonstration with data in memory. The patient app is a web page, and the clinician portal has no screen.
 
 | Item | Files |
 | --- | --- |
-| Patient app | `cuffnote/patient_app.py` |
+| Patient app | `cuffnote/patient_app.py`, `cuffnote/entry.html` |
 | Reading service | `cuffnote/readings.py`, `cuffnote/api.py` |
 | Access control | `cuffnote/access.py` |
 | Flagging service | `cuffnote/flagging.py` |

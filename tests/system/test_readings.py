@@ -40,6 +40,7 @@ def test_reading_in_kpa_is_rejected(system):
     response = system.send(unit="kPa")
     assert response.status_code == 422
     assert response.json()["field"] == "unit"
+    assert "mmHg" in response.json()["message"]
     assert system.readings() == []
 
 

@@ -83,7 +83,7 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
-          "pattern": "^cuffnote/[a-z_]+\\.py$"
+          "pattern": "^cuffnote/[a-z_]+\\.(py|html)$"
         }
       }
     }

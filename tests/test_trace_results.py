@@ -6,7 +6,9 @@ import trace_results as trace
 
 DATA = samd.load()
 AUTOMATED = [t["id"] for t in DATA["test-cases"] if t["method"] == "automated"]
-MANUAL = [t["id"] for t in DATA["test-cases"] if t["method"] == "manual"]
+# The records can be free of manual test cases, so the tests add one.
+DATA["test-cases"].append({"id": "TC-900", "title": "Manual test case", "verifies": ["SRS-010"],
+                           "method": "manual", "reason": "Example", "expected": "Example"})
 
 
 def passed(*ids, name="tests.test_x", outcome="passed"):
@@ -32,7 +34,7 @@ CASES = {
     "test without a test case": (lambda r: r.append(passed()), "names no test case"),
     "unknown test case": (lambda r: r.append(passed("TC-999")), "names unknown TC-999"),
     "manual test case with a test": (
-        lambda r: r.append(passed(MANUAL[0])), f"[trace] {MANUAL[0]} is manual"),
+        lambda r: r.append(passed("TC-900")), "[trace] TC-900 is manual"),
 }
 
 

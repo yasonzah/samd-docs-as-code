@@ -44,8 +44,8 @@ def load(root=ROOT):
     data["plans"] = {name: (root / "docs" / name).read_text("utf-8")
                      for name in data["policy"]["plans"]}
     data["openapi"] = read_yaml(root / "openapi" / "openapi.yaml")
-    data["source"] = {p.relative_to(root).as_posix() for p in (root / "cuffnote").glob("*.py")
-                      if p.name != "__init__.py"}
+    data["source"] = {p.relative_to(root).as_posix() for p in (root / "cuffnote").iterdir()
+                      if p.suffix in {".py", ".html"} and not p.name.startswith("__")}
     return data
 
 
@@ -286,8 +286,7 @@ def render(data):
                for r in risks for c in r["controls"]]),
         "## Test cases\n",
         "The tests in `tests/system/` execute each automated test case on the demonstration in "
-        "`cuffnote/`. The report of each pull request shows the results. A manual test case has "
-        "no result yet.\n",
+        "`cuffnote/`. The report of each pull request shows the results.\n",
         table(["ID", "Title", "Method", "Expected result"],
               [[t["id"], t["title"], t["method"].capitalize(), t["expected"]] for t in tests]),
     )
@@ -313,7 +312,7 @@ def render(data):
               [[i["name"], names[link["to"]], link["description"]]
                for i in items for link in i.get("interfaces", [])]),
         "## Source files\n",
-        "The files are a demonstration with data in memory and without graphical screens.\n",
+        "The files are a demonstration with data in memory. The patient app is a web page, and the clinician portal has no screen.\n",
         table(["Item", "Files"],
               [[i["name"], ", ".join(f"`{path}`" for path in i["source"])] for i in items]),
         "## Segregation for risk control\n",

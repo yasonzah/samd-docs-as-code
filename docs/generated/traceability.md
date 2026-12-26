@@ -38,7 +38,7 @@ This page links system requirements, software requirements, software items, API 
 
 ## Test cases
 
-The tests in `tests/system/` execute each automated test case on the demonstration in `cuffnote/`. The report of each pull request shows the results. A manual test case has no result yet.
+The tests in `tests/system/` execute each automated test case on the demonstration in `cuffnote/`. The report of each pull request shows the results.
 
 | ID | Title | Method | Expected result |
 | --- | --- | --- | --- |
@@ -51,6 +51,6 @@ The tests in `tests/system/` execute each automated test case on the demonstrati
 | TC-007 | Default limits for a patient without a limit | Automated | A reading of 135/70 mmHg creates a flag. |
 | TC-008 | Flagging service stopped for 5 minutes | Automated | The clinician sees the warning. |
 | TC-009 | Clinician without assignment requests readings | Automated | The API returns 403. |
-| TC-010 | Emergency statement on the entry screens | Manual | The exact statement is visible without scrolling. |
+| TC-010 | Emergency statement on the entry screens | Automated | The exact statement is visible without scrolling. |
 | TC-011 | Emergency statement at 180/70 mmHg and 130/120 mmHg | Automated | The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg. |
 | TC-012 | Readings stored while the flagging service is stopped | Automated | Each reading at or above the limit has a flag within 5 minutes of the restart. No reading has two flags. |

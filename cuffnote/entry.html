@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CuffNote: add a reading</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 1rem/1.4 system-ui, sans-serif; color: #17212b; background: #f3f6f8; }
+  #statement { position: sticky; top: 0; margin: 0; padding: .6rem 1rem; background: #17212b;
+    color: #fff; font-weight: 600; text-align: center; }
+  main { max-width: 26rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: 0 0 .75rem; font-size: 1.4rem; }
+  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 0; padding: 0; border: 0; }
+  label { font-weight: 600; }
+  input { width: 100%; margin-top: .25rem; padding: .6rem; font: inherit; font-size: 1.3rem;
+    border: 1px solid #6b7884; border-radius: .4rem; background: #fff; }
+  button { width: 100%; padding: .75rem; font: inherit; font-weight: 600; color: #fff;
+    background: #0b5c8a; border: 0; border-radius: .4rem; cursor: pointer; }
+  fieldset button { grid-column: 1 / -1; }
+  :disabled { opacity: .5; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+  #message { min-height: 1.4em; margin: .75rem 0; }
+  #message.error { color: #a3161b; font-weight: 600; }
+  #emergency { margin-top: 1rem; padding: 1rem; background: #fff; border: 3px solid #a3161b; border-radius: .4rem; }
+  #emergency p { margin: 0 0 1rem; font-size: 1.2rem; font-weight: 700; color: #a3161b; }
+  #emergency button { background: #a3161b; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<p id="statement">Not for emergencies. Call your local emergency number.</p>
+<main>
+  <h1>Add a reading</h1>
+  <form novalidate>
+    <fieldset>
+      <label>Systolic (mmHg)<input name="systolic" inputmode="numeric" autocomplete="off"></label>
+      <label>Diastolic (mmHg)<input name="diastolic" inputmode="numeric" autocomplete="off"></label>
+      <button>Save</button>
+    </fieldset>
+  </form>
+  <section id="emergency" role="alertdialog" aria-labelledby="emergency-text" hidden>
+    <p id="emergency-text"></p>
+    <button type="button">I have read this</button>
+  </section>
+  <p id="message" role="status"></p>
+</main>
+<script>
+"use strict";
+// SRS-012: from these values up, the statement blocks the screen.
+const EMERGENCY = { systolic: 180, diastolic: 120 };
+
+// The part of the address after "#" stands in for a login: #patient=...&token=...
+const login = new URLSearchParams(location.hash.slice(1));
+const patient = login.get("patient");
+const form = document.querySelector("form");
+const emergency = document.getElementById("emergency");
+const message = document.getElementById("message");
+document.getElementById("emergency-text").textContent =
+  document.getElementById("statement").textContent;
+
+// Saved in the browser, so that a reload cannot replace the confirmation.
+const pending = `cuffnote-unconfirmed-${patient}`;
+function showEmergency() {
+  const blocked = localStorage.getItem(pending) !== null;
+  emergency.hidden = !blocked;
+  form.querySelector("fieldset").disabled = blocked;
+  if (blocked) emergency.querySelector("button").focus();
+}
+emergency.querySelector("button").addEventListener("click", () => {
+  localStorage.removeItem(pending);
+  showEmergency();
+  form.systolic.focus();
+});
+
+function show(text, isError) {
+  message.textContent = text;
+  message.className = isError ? "error" : "";
+}
+
+// Anything but a whole number becomes null, and the API then names the field.
+const whole = (text) => (/^\d+$/.test(text.trim()) ? Number(text) : null);
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const systolic = whole(form.systolic.value);
+  const diastolic = whole(form.diastolic.value);
+  show("", false);
+  // Before the request, so that a failed request cannot hide the statement.
+  if (systolic >= EMERGENCY.systolic || diastolic >= EMERGENCY.diastolic) {
+    localStorage.setItem(pending, "yes");
+    showEmergency();
+  }
+  try {
+    const response = await fetch(`/patients/${encodeURIComponent(patient)}/readings`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${login.get("token")}` },
+      body: JSON.stringify({ systolic, diastolic, unit: "mmHg", measuredAt: new Date().toISOString() }),
+    });
+    if (response.ok) {
+      form.reset();
+      show(`Saved: ${systolic}/${diastolic} mmHg.`, false);
+    } else {
+      show(`Not saved. ${(await response.json()).message}`, true);
+    }
+  } catch {
+    show("Not saved. CuffNote cannot be reached.", true);
+  }
+});
+showEmergency();
+</script>
+</body>
+</html>
