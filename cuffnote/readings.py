@@ -71,5 +71,5 @@ def invalid_input(request: Request, error: RequestValidationError) -> JSONRespon
     if first["type"] not in OUT_OF_RANGE:
         return JSONResponse({"message": f"{field}: {first['msg']}", "field": field}, 400)
     permitted = PERMITTED[field]
-    return JSONResponse({"message": f"{field} is not permitted. Permitted: {permitted}.",
+    return JSONResponse({"message": f"The {field} value is not permitted. Permitted: {permitted}.",
                          "field": field, "permittedRange": permitted}, 422)

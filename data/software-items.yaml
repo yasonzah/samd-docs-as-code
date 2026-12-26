@@ -5,7 +5,7 @@
   purpose: Lets the patient enter readings and shows errors and emergency statements.
   safety_class: C
   implements: [SRS-010, SRS-011, SRS-012]
-  source: [cuffnote/patient_app.py]
+  source: [cuffnote/patient_app.py, cuffnote/entry.html]
   interfaces:
     - {to: ITEM-002, description: HTTPS. Sends readings with `createReading`.}
   soup: [SOUP-001]

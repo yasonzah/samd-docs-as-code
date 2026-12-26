@@ -1,11 +1,11 @@
-"""ITEM-002 Reading service: HTTP entry point that also serves the flagging operations."""
+"""ITEM-002 Reading service: HTTP entry point that also serves the flagging operations and the entry screen."""
 from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from cuffnote import flagging, readings
+from cuffnote import flagging, patient_app, readings
 from cuffnote.access import AccessControl
 
 
@@ -26,4 +26,5 @@ def create_app(access=None, clock=utc_now):
     app.add_exception_handler(RequestValidationError, readings.invalid_input)
     app.include_router(readings.router)
     app.include_router(flagging.router)
+    app.include_router(patient_app.router)
     return app

@@ -37,7 +37,7 @@ The system requirements are in the [software requirements specification](generat
 | API description | OpenAPI 3.1, checked with Redocly |
 | Records | YAML, checked with JSON Schema and `scripts/samd.py` |
 | Language | Vale with the rules in `styles/` |
-| System tests | pytest, linked to the test cases with `scripts/trace_results.py` |
+| System tests | pytest and Playwright, linked to the test cases with `scripts/trace_results.py` |
 | Website | MkDocs |
 
 ## Integration

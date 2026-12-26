@@ -75,6 +75,14 @@ The third row is the reason for the traceability check. All remaining tests pass
 
 To repeat the demonstration, change `>=` to `>` in `cuffnote/flagging.py` and run `make test`.
 
+## Entry screen
+
+![Entry screen with an error message for a systolic value of 49, and with the emergency statement after a reading of 185/95](docs/images/entry-screen.png)
+
+The tests open this screen in Chromium. TC-010 checks in four window sizes that the statement at the top is visible without scrolling. TC-011 checks that a high reading blocks the screen until the patient confirms the statement, even after a reload or without a connection.
+
+To try the screen, run `make demo` and open the address that it prints.
+
 ## Design decisions
 
 - **Records instead of tables.** A YAML entry has a stable ID and a schema, so a script can check it and a reviewer sees a small diff.
@@ -88,7 +96,7 @@ To repeat the demonstration, change `>=` to `>` in `cuffnote/flagging.py` and ru
 ## Limits
 
 - The checks prove that the records are complete and consistent. They do not prove that a requirement or a risk estimate is correct.
-- `cuffnote/` is a demonstration with data in memory. It has no database, no identity provider, and no graphical screens. The test case for the position of the emergency statement (TC-010) is manual, and nobody has executed it.
+- `cuffnote/` is a demonstration with data in memory. It has no database and no identity provider. The entry screen is a web page in place of the React Native app from the SOUP list, and the clinician portal has no screen. The browser tests use the window sizes of phones, but no real phone.
 - The search check covers finding the source. No language model writes answers in this repository.
 - The safety class (C) and the MDR class (IIa) are provisional.
 - The repository covers a part of IEC 62304 and ISO 14971. Detailed design, release, maintenance, and problem resolution records are missing.
@@ -100,7 +108,7 @@ You need Python 3.12 or later, Node.js 22 or later, and [Vale](https://vale.sh) 
 1. Run `make install`.
 2. Edit a file in `data/`. The files in `templates/` contain empty entries with comments.
 3. Run `make render` to update the generated pages.
-4. Run `make test` to run the test cases and write `build/trace-report.md`.
+4. Run `make test` to run the test cases and write `build/trace-report.md`. To use an installed Chromium, set `CUFFNOTE_BROWSER` to its path.
 5. Run `make all` to run the checks, build the knowledge base in `build/`, and build the site in `site/`.
 
 To try the search, run `python scripts/kb.py search "Can I submit values in kPa?"`. The first run downloads an embedding model of 80 MB.
