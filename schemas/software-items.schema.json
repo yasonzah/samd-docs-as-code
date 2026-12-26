@@ -10,7 +10,8 @@
       "name",
       "purpose",
       "safety_class",
-      "implements"
+      "implements",
+      "source"
     ],
     "properties": {
       "id": {
@@ -75,6 +76,15 @@
       "segregation": {
         "type": "string",
         "minLength": 10
+      },
+      "source": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^cuffnote/[a-z_]+\\.py$"
+        }
       }
     }
   }

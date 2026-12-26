@@ -5,6 +5,7 @@
   purpose: Lets the patient enter readings and shows errors and emergency statements.
   safety_class: C
   implements: [SRS-010, SRS-011, SRS-012]
+  source: [cuffnote/patient_app.py]
   interfaces:
     - {to: ITEM-002, description: HTTPS. Sends readings with `createReading`.}
   soup: [SOUP-001]
@@ -13,6 +14,7 @@
   purpose: Checks, stores, and returns readings.
   safety_class: C
   implements: [SRS-001, SRS-002, SRS-003, SRS-004, SRS-005, SRS-011]
+  source: [cuffnote/readings.py, cuffnote/api.py]
   interfaces:
     - {to: ITEM-003, description: Internal call. Asks for an access decision.}
     - {to: ITEM-004, description: Database queue. Passes each stored reading on.}
@@ -22,12 +24,14 @@
   purpose: Decides whether a caller can use the data of a patient.
   safety_class: C
   implements: [SRS-009]
+  source: [cuffnote/access.py]
   soup: [SOUP-004]
 - id: ITEM-004
   name: Flagging service
   purpose: Stores limits, compares readings with them, and creates flags.
   safety_class: C
   implements: [SRS-006, SRS-007, SRS-013]
+  source: [cuffnote/flagging.py]
   interfaces:
     - {to: ITEM-003, description: Internal call. Asks for an access decision.}
   soup: [SOUP-002, SOUP-003]
@@ -39,6 +43,7 @@
   purpose: Shows readings, flags, and warnings to the clinician.
   safety_class: C
   implements: [SRS-008]
+  source: [cuffnote/portal.py]
   interfaces:
     - {to: ITEM-002, description: HTTPS. Reads the history with `listReadings`.}
     - {to: ITEM-004, description: HTTPS. Sets limits and reads flags and the time of the last heartbeat.}

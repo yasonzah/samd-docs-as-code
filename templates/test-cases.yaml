@@ -2,4 +2,6 @@
 - id: TC-000
   title: TODO short name of the check
   verifies: [SRS-000]
+  method: manual                # "automated" needs a test in tests/system/ with this ID.
+  reason: TODO why no automated test is possible   # Only for a manual test case.
   expected: TODO observable result that decides pass or fail

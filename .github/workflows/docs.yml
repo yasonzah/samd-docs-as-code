@@ -43,7 +43,19 @@ jobs:
       - name: Install Python and Node.js packages
         run: make install
       - name: Test the checks
-        run: python -m pytest -q
+        run: python -m pytest -q --ignore=tests/system
+      - name: Run the test cases of CuffNote
+        if: ${{ !cancelled() }}
+        run: python -m pytest -q tests/system --junitxml=build/junit.xml
+      - name: Check the traceability of the test results
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          python scripts/trace_results.py build/junit.xml build/trace-report.md || status=$?
+          if [ -f build/trace-report.md ]; then
+            cat build/trace-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $status
       - name: Check requirements, risks, and traceability
         if: ${{ !cancelled() }}
         run: python scripts/samd.py check
@@ -73,6 +85,14 @@ jobs:
       - name: Build the site
         if: ${{ !cancelled() }}
         run: make site
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: test-report
+          path: |
+            build/junit.xml
+            build/trace-report.md
+          retention-days: 14
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site

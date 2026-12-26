@@ -1,6 +1,6 @@
 # Software development plan
 
-This plan covers the development of CuffNote (IEC 62304:2006+A1:2015, clause 5.1). CuffNote is fictional, so the plan describes activities that nobody has carried out, except for the documentation checks in this repository.
+This plan covers the development of CuffNote (IEC 62304:2006+A1:2015, clause 5.1). CuffNote is fictional, so the plan describes activities that nobody has carried out, except for the documentation checks and the demonstration in this repository. The demonstration in `cuffnote/` shows the behavior of the software items with data in memory.
 
 ## Processes and deliverables
 
@@ -11,9 +11,9 @@ Development follows a V-model with short iterations. Each iteration adds a set o
 | Requirements analysis | [Software requirements specification](generated/srs.md) | Draft |
 | Architectural design | [Software architecture](generated/architecture.md) | Draft |
 | Detailed design | Detailed design for each software unit | Not started |
-| Implementation | Source code and unit test records | Not started |
+| Implementation | Source code and unit test records | Demonstration only |
 | Integration | Integration test records | Not started |
-| System testing | System test records | Test cases specified |
+| System testing | System test records | Automated test cases run on the demonstration |
 | Release | Release record with version, known residual anomalies, and build procedure | Not started |
 
 The [traceability matrix](generated/traceability.md) links system requirements, software requirements, system tests, and risk controls.
@@ -37,6 +37,7 @@ The system requirements are in the [software requirements specification](generat
 | API description | OpenAPI 3.1, checked with Redocly |
 | Records | YAML, checked with JSON Schema and `scripts/samd.py` |
 | Language | Vale with the rules in `styles/` |
+| System tests | pytest, linked to the test cases with `scripts/trace_results.py` |
 | Website | MkDocs |
 
 ## Integration
@@ -68,7 +69,8 @@ Published anomaly lists of SOUP are evaluated before each release and before eac
 | Requirements | Define the behavior | `data/system-requirements.yaml`, `data/software-requirements.yaml` |
 | Architecture | Defines items, interfaces, and SOUP | `data/software-items.yaml`, `data/soup.yaml` |
 | Risk table | Records risks and controls | `data/risks.yaml` |
-| Test cases | Define the system tests | `data/test-cases.yaml` |
+| Test cases | Define the system tests | `data/test-cases.yaml`, `tests/system/` |
+| Test report | Records the results for each requirement and risk control | Workflow artifact `test-report` |
 
 The author changes a document in a branch. A second person reviews it in a pull request. The merge into `main` records the approval.
 

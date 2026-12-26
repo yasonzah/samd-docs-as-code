@@ -17,14 +17,30 @@ Each pull request runs these checks. A failed check fails the workflow.
 | Risk management plan | Missing or empty sections and placeholder text | ISO 14971, 4.4 |
 | API links | API operations without a software requirement | Project rule |
 | OpenAPI | Errors in the API description | Project rule |
+| Source files | Files in `cuffnote/` without a software item, and items that name a missing file | Project rule |
+| Test cases | Behavior of the demonstration that differs from the expected result or from the API description | IEC 62304, 5.7.1 |
+| Test results | Automated test cases without an executed test, tests without a test case, and failed or skipped tests | IEC 62304, 5.7.4, and ISO 14971, 7.2 |
 | Generated pages | Pages that do not match the records | Project rule |
 | Language | Vague words, wrong modal verbs, inconsistent terms, and spelling | Project rule |
 | Site | Broken links between pages | Project rule |
 | Reference answers | Answers in the [knowledge base](knowledge-base.md) that no longer match the documents | Project rule |
 | Search | Reference questions that no longer find the correct source | Project rule |
 
+## Path from a risk to a test result
+
+The records link each risk to its controls, each control to its test cases, and each requirement to a software item with its source files. The last link is in the test code. A marker names the test case that the test executes:
+
+```python
+@pytest.mark.tc("TC-007")
+def test_default_limits(system, systolic, diastolic, flags):
+```
+
+Pytest writes the marker and the outcome to a report in JUnit format. `scripts/trace_results.py` compares this report with the records. It then writes a table of the risk controls with their test results to the workflow summary. The table comes from the tests that ran, so a deleted or skipped test cannot count as passed.
+
+A test case with the method "manual" states why no automated test exists. It appears as "Not executed" and does not fail the check.
+
 ## Limits of the checks
 
-The checks prove that records are complete and consistent. They do not prove that a requirement is correct, that a risk estimate is realistic, or that a test has passed. A qualified person reviews the content.
+The checks prove that records are complete and consistent. They do not prove that a requirement is correct, or that a risk estimate is realistic. A passed test applies to the demonstration in `cuffnote/`, which has no database, no identity provider, and no graphical screens. The time in the tests is simulated. A qualified person reviews the content.
 
 The safety class check is stricter than the standard. IEC 62304 permits a lower class if risk control measures outside the software reduce the risk.

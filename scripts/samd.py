@@ -44,6 +44,8 @@ def load(root=ROOT):
     data["plans"] = {name: (root / "docs" / name).read_text("utf-8")
                      for name in data["policy"]["plans"]}
     data["openapi"] = read_yaml(root / "openapi" / "openapi.yaml")
+    data["source"] = {p.relative_to(root).as_posix() for p in (root / "cuffnote").glob("*.py")
+                      if p.name != "__init__.py"}
     return data
 
 
@@ -101,6 +103,11 @@ def architecture_errors(data, ids):
         errors.append(f"[class] no software item has the system class {system_class}")
     for ref in sorted(ids["software-requirements"] - used["software-requirements"]):
         errors.append(f"[coverage] {ref} is not allocated to a software item")
+    listed = {path: item["id"] for item in items.values() for path in item["source"]}
+    for path in sorted(listed.keys() - data["source"]):
+        errors.append(f"[link] {listed[path]} refers to missing file {path}")
+    for path in sorted(data["source"] - listed.keys()):
+        errors.append(f"[coverage] {path} belongs to no software item")
     for ref in sorted(ids["soup"] - used["soup"]):
         errors.append(f"[coverage] {ref} is not used by a software item")
 
@@ -278,9 +285,11 @@ def render(data):
                 joined(t["id"] for t in tests if c["requirement"] in t["verifies"])]
                for r in risks for c in r["controls"]]),
         "## Test cases\n",
-        "Each test case is a specification. No test has been executed.\n",
-        table(["ID", "Title", "Expected result"],
-              [[t["id"], t["title"], t["expected"]] for t in tests]),
+        "The tests in `tests/system/` execute each automated test case on the demonstration in "
+        "`cuffnote/`. The report of each pull request shows the results. A manual test case has "
+        "no result yet.\n",
+        table(["ID", "Title", "Method", "Expected result"],
+              [[t["id"], t["title"], t["method"].capitalize(), t["expected"]] for t in tests]),
     )
     diagram = ["```mermaid", "flowchart LR"]
     diagram += [f'  {i["id"]}["{i["name"]}<br/>{i["id"]}, class {i["safety_class"]}"]'
@@ -303,6 +312,10 @@ def render(data):
         table(["From", "To", "Description"],
               [[i["name"], names[link["to"]], link["description"]]
                for i in items for link in i.get("interfaces", [])]),
+        "## Source files\n",
+        "The files are a demonstration with data in memory and without graphical screens.\n",
+        table(["Item", "Files"],
+              [[i["name"], ", ".join(f"`{path}`" for path in i["source"])] for i in items]),
         "## Segregation for risk control\n",
         table(["Item", "Segregation"],
               [[i["name"], i["segregation"]] for i in items if "segregation" in i]),

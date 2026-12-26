@@ -42,6 +42,18 @@ flowchart LR
 | Clinician portal | Reading service | HTTPS. Reads the history with `listReadings`. |
 | Clinician portal | Flagging service | HTTPS. Sets limits and reads flags and the time of the last heartbeat. |
 
+## Source files
+
+The files are a demonstration with data in memory and without graphical screens.
+
+| Item | Files |
+| --- | --- |
+| Patient app | `cuffnote/patient_app.py` |
+| Reading service | `cuffnote/readings.py`, `cuffnote/api.py` |
+| Access control | `cuffnote/access.py` |
+| Flagging service | `cuffnote/flagging.py` |
+| Clinician portal | `cuffnote/portal.py` |
+
 ## Segregation for risk control
 
 | Item | Segregation |
