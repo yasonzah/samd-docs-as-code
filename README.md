@@ -150,6 +150,7 @@ To connect an AI agent, see [MCP server](docs/mcp-server.md). Claude Code finds 
 | Path | Content |
 | --- | --- |
 | `data/` | Requirements, risks, change requests, test cases, software items, SOUP, and project policy |
+| `evidence/` | Findings with their decisions, and public legal text |
 | `templates/` | Empty records and plans with guidance |
 | `schemas/` | JSON Schema for each record type |
 | `openapi/` | API description |
@@ -164,7 +165,6 @@ To connect an AI agent, see [MCP server](docs/mcp-server.md). Claude Code finds 
 | `scripts/kb.py` | Knowledge base, search, and search check |
 | `scripts/mcp_server.py` | MCP server for AI agents |
 | `knowledge-base/` | Reference questions and answers, questions without an answer, and the recorded agent run |
-| `evidence/` | Findings with their decisions, and public legal text |
 | `tests/` | Tests of the checks. `tests/system/` contains the test cases of CuffNote. |
 
 ## Standards
