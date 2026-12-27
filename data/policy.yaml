@@ -1,5 +1,6 @@
 # Project-wide decisions that the CI checks rely on.
 product: CuffNote
+version: "0.1"   # Version in development. A release is a Git tag with this number.
 software_safety_class: C   # IEC 62304:2006+A1:2015, clause 4.3. Provisional.
 severity:
   1: {name: Negligible, meaning: Inconvenience or temporary discomfort}

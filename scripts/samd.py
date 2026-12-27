@@ -136,6 +136,10 @@ def plan_errors(data):
                 errors.append(f"[placeholder] {where} is not finished")
         if PLACEHOLDER.search(text.split("\n## ")[0]):
             errors.append(f"[placeholder] docs/{name}: the introduction is not finished")
+    version = data["policy"]["version"]
+    scope = sections(data["plans"]["risk-management-plan.md"]).get("Scope", "")
+    if not PLACEHOLDER.search(scope) and f"version {version} of" not in scope:
+        errors.append(f"[version] docs/risk-management-plan.md: the scope does not name version {version}")
     return errors
 
 

@@ -1,0 +1,95 @@
+# Gaps that a language model proposed and a person decides.
+# decision: open, accepted (real gap, not fixed yet), rejected (no gap), or closed (fixed).
+# Every decision except open needs decided_by, decided_on, and reason.
+- id: GAP-001
+  title: No test for a failed status request in the clinician portal
+  statement: The portal also shows the warning if the status request fails. SRS-008 does not require this
+    behavior, and TC-008 only stops the heartbeat. If the behavior is lost, no test reports it.
+  suggestion: Extend SRS-008 to an unknown state, and add a test of TC-008 in which the status request
+    fails.
+  quotes:
+  - source: cuffnote/portal.py
+    quote: 'return WARNING  # An unknown state counts as stopped.'
+  - source: SRS-008
+    quote: shall show the clinician a warning if the flagging service has recorded no heartbeat
+  - source: TC-008
+    quote: Flagging service stopped for
+  proposed_by: Claude Opus 5.6 in a Claude Code session
+  proposed_on: '2026-12-27'
+  decision: open
+- id: GAP-002
+  title: The warning reaches only a clinician who opens the portal
+  statement: SRS-008 shows the warning in the portal. No requirement notifies a person if nobody opens
+    the portal while the flagging service is stopped, so the hazardous situation of RISK-001 can continue.
+  suggestion: Decide whether an operator or the clinician receives a notification outside of the portal,
+    and record the reason in RISK-001.
+  quotes:
+  - source: SRS-008
+    quote: shall show the clinician a warning
+  - source: RISK-001
+    quote: The clinician assumes that blood pressure is controlled.
+  - source: MDR-I-18.4
+    quote: appropriate alarm systems to alert the user of situations which could lead to death or severe
+      deterioration
+  proposed_by: Claude Opus 5.6 in a Claude Code session
+  proposed_on: '2026-12-27'
+  decision: open
+- id: GAP-003
+  title: No risk for a limit that is set too high
+  statement: RISK-005 covers a missing limit only. The service accepts the same range for a limit as for
+    a reading, so a typing error can set a limit that almost no reading reaches. High readings then create
+    no flag.
+  suggestion: Add a risk for a wrong limit, with a control such as a confirmation of unusually high limits.
+  quotes:
+  - source: RISK-005
+    quote: The clinician sets no limit.
+  - source: cuffnote/flagging.py
+    quote: "class Limit(BaseModel):\n    systolic: Systolic\n    diastolic: Diastolic"
+  - source: RISK-005
+    quote: High readings create no flag.
+  proposed_by: Claude Opus 5.6 in a Claude Code session
+  proposed_on: '2026-12-27'
+  decision: open
+- id: GAP-004
+  title: No requirement or risk for a reading that is lost without a connection
+  statement: The entry screen reports that a reading is not saved if the service cannot be reached. No
+    requirement describes this message or a second attempt, and no risk covers readings that the clinician
+    does not receive.
+  suggestion: Add a requirement for the message and for the entered values after a failed request, and
+    evaluate the risk of missing readings.
+  quotes:
+  - source: cuffnote/entry.html
+    quote: Not saved. CuffNote cannot be reached.
+  - source: SYS-001
+    quote: The system shall accept blood pressure readings that a patient takes at home.
+  proposed_by: Claude Opus 5.6 in a Claude Code session
+  proposed_on: '2026-12-27'
+  decision: open
+- id: GAP-005
+  title: No check of a measurement time in the future
+  statement: SRS-001 requires a measurement time but no permitted range. A wrong clock on the phone can
+    put a reading at the top of the list that SRS-005 sorts, and the clinician sees it as the newest value.
+  suggestion: Add a permitted range for the measurement time, and a test with a time in the future.
+  quotes:
+  - source: SRS-001
+    quote: systolic pressure, diastolic pressure, unit, and measurement time
+  - source: SRS-005
+    quote: in descending order of measurement time
+  proposed_by: Claude Opus 5.6 in a Claude Code session
+  proposed_on: '2026-12-27'
+  decision: open
+- id: GAP-006
+  title: No minimum requirements for phones, browsers, and networks
+  statement: The documents name supported operating systems without versions. They state no minimum requirements
+    for hardware, networks, and IT security that a user or a clinic can check.
+  suggestion: Add a page with minimum requirements for the patient app, the clinician portal, and the
+    network.
+  quotes:
+  - source: MDR-I-17.4
+    quote: Manufacturers shall set out minimum requirements concerning hardware, IT networks characteristics
+      and IT security measures
+  - source: SOUP-001
+    quote: A supported version of iOS or Android.
+  proposed_by: Claude Opus 5.6 in a Claude Code session
+  proposed_on: '2026-12-27'
+  decision: open
