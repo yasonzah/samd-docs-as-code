@@ -27,6 +27,6 @@ Claude also compared each reply with the reference answer. No person has repeate
 
 - 44 questions in one run are a small sample. The result does not predict the error rate for other questions.
 - The reference questions were also used to adjust the search, so new questions can be harder.
-- There was no comparison run without the server instructions or without `check_answer`. The run does not show how much each of them contributes.
+- This run had no comparison without the server. A later run with new questions [compares the agent with plain RAG](rag-comparison.md).
 - The result applies to one model. A smaller model can behave differently.
 - The workflow does not repeat the run, because it has no access to a model. A change to the documents or the server makes the result out of date.

@@ -20,6 +20,7 @@ nav:
   - Knowledge base: knowledge-base.md
   - MCP server: mcp-server.md
   - Agent evaluation: agent-evaluation.md
+  - Comparison with plain RAG: rag-comparison.md
 markdown_extensions:
   - pymdownx.superfences:
       custom_fences:

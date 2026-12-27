@@ -100,3 +100,18 @@ def test_agent_run_covers_each_question(questions):
     no_answer = samd.read_yaml(folder / "no-answer.yaml")
     run = samd.read_yaml(folder / "agent-run.yaml")
     assert [r["id"] for r in run] == [q["id"] for q in questions + no_answer]
+
+
+def test_comparison_run_covers_each_question():
+    folder = kb.QUESTIONS.parent
+    asked = samd.read_yaml(folder / "comparison-questions.yaml")
+    run = samd.read_yaml(folder / "comparison-run.yaml")
+    assert [r["id"] for r in run] == [q["id"] for q in asked]
+
+
+def test_comparison_page_matches_the_grades():
+    folder = kb.QUESTIONS.parent
+    run = samd.read_yaml(folder / "comparison-run.yaml")
+    correct = {side: sum(r[side]["grade"] == "correct" for r in run) for side in ("agent", "rag")}
+    page = (kb.ROOT / "docs" / "rag-comparison.md").read_text("utf-8")
+    assert f"| Total | {len(run)} | {correct['agent']} | {correct['rag']} |" in page

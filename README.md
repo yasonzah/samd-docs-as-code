@@ -59,6 +59,7 @@ flowchart LR
 | Knowledge base and search check | [knowledge-base.md](docs/knowledge-base.md) | None |
 | MCP server for AI agents | [MCP server page](docs/mcp-server.md) | None |
 | Evaluation with a language model | [agent-evaluation.md](docs/agent-evaluation.md) | None |
+| Comparison of the agent with plain RAG | [rag-comparison.md](docs/rag-comparison.md) | None |
 
 ![Software architecture page with a diagram of five software items](docs/images/architecture.png)
 
@@ -104,7 +105,7 @@ To try the screen, run `make demo` and open the address that it prints.
 
 - The checks prove that the records are complete and consistent. They do not prove that a requirement or a risk estimate is correct.
 - `cuffnote/` is a demonstration with data in memory. It has no database and no identity provider. The entry screen is a web page in place of the React Native app from the SOUP list, and the clinician portal has no screen. The browser tests use the window sizes of phones, but no real phone.
-- The search check covers finding the source. The MCP server checks quotes. No workflow runs a language model. In [one manual run](docs/agent-evaluation.md), Claude Sonnet answered 22 of 22 questions correctly and refused 22 of 22 questions without an answer. This sample is too small to predict an error rate.
+- The search check covers finding the source. The MCP server checks quotes. No workflow runs a language model. In [one manual run](docs/agent-evaluation.md), Claude Sonnet answered 22 of 22 questions correctly and refused 22 of 22 questions without an answer. In a [comparison on 40 new questions](docs/rag-comparison.md), the agent answered 40 correctly and plain RAG 31. These samples are too small to predict an error rate.
 - The safety class (C) and the MDR class (IIa) are provisional.
 - The repository covers a part of IEC 62304 and ISO 14971. Detailed design, release, maintenance, and problem resolution records are missing.
 
@@ -137,7 +138,7 @@ To connect an AI agent, see [MCP server](docs/mcp-server.md). Claude Code finds 
 | `scripts/trace_results.py` | Traceability from test results to requirements and risks |
 | `scripts/kb.py` | Knowledge base, search, and search check |
 | `scripts/mcp_server.py` | MCP server for AI agents |
-| `knowledge-base/` | Reference questions and answers, questions without an answer, and the recorded agent run |
+| `knowledge-base/` | Reference questions and answers, questions without an answer, and the recorded runs with a language model |
 | `tests/` | Tests of the checks. `tests/system/` contains the test cases of CuffNote. |
 
 ## Standards
