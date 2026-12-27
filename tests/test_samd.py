@@ -83,6 +83,8 @@ CASES = {
     "test case without method": (lambda d: d[TC][0].pop("method"), "[schema]"),
     "manual test case without reason": (edit(TC, 0, method="manual"), "[schema]"),
     "SOUP version is a range": (edit(SOUP, 0, version=">=0.80"), "[schema]"),
+    "plan for another version": (
+        lambda d: d["policy"].update(version="9.9"), "[version] docs/risk-management-plan.md"),
     "plan section missing": (
         edit_plan(lambda t: t.replace("## Integration\n", "")),
         '[plan] docs/development-plan.md: section "Integration" (IEC 62304, 5.1.5)'),

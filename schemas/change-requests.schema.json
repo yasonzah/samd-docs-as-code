@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "title", "reason", "changes", "impact"],
+    "properties": {
+      "id": {"type": "string", "pattern": "^CR-[0-9]{3}$"},
+      "title": {"type": "string", "minLength": 10},
+      "reason": {"type": "string", "minLength": 20, "not": {"pattern": "\\bTODO\\b"}},
+      "changes": {
+        "type": "array", "minItems": 1, "uniqueItems": true,
+        "items": {"type": "string", "pattern": "^SRS-[0-9]{3}$"}
+      },
+      "impact": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "decision", "reason"],
+          "properties": {
+            "id": {"type": "string"},
+            "decision": {"enum": ["updated", "no_change"]},
+            "reason": {"type": "string", "minLength": 10, "not": {"pattern": "\\bTODO\\b"}}
+          }
+        }
+      }
+    }
+  }
+}

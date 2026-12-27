@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
 
 concurrency:
   group: docs-${{ github.ref }}
@@ -26,6 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2  # The change control compares a pull request with its target branch.
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
@@ -57,6 +59,19 @@ jobs:
             cat build/trace-report.md >> "$GITHUB_STEP_SUMMARY"
           fi
           exit $status
+      - name: Check the evidence chains and the findings
+        if: ${{ !cancelled() }}
+        run: python scripts/evidence.py check build/junit.xml build/evidence.json
+      # HEAD is the merge of the pull request with its target, so HEAD^1 is the target branch.
+      - name: Check the change request against the affected records
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: |
+          status=0
+          python scripts/impact.py check HEAD^1 build/impact-report.md || status=$?
+          if [ -f build/impact-report.md ]; then
+            cat build/impact-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $status
       - name: Check requirements, risks, and traceability
         if: ${{ !cancelled() }}
         run: python scripts/samd.py check
@@ -86,6 +101,26 @@ jobs:
       - name: Build the site
         if: ${{ !cancelled() }}
         run: make site
+      - name: Collect the release evidence
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" > build/issues.json
+          scripts/sbom.sh
+          status=0
+          python scripts/release_evidence.py build/release-evidence || status=$?
+          if [ -f build/release-evidence/README.md ]; then
+            cat build/release-evidence/README.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $status
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: release-evidence
+          path: build/release-evidence
+          retention-days: 90
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:

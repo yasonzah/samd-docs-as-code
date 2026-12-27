@@ -55,6 +55,8 @@ flowchart LR
 | Executed test cases | [`tests/system/`](tests/system) | IEC 62304, 5.7 |
 | Traceability matrix | [traceability.md](docs/generated/traceability.md) | IEC 62304, 5.1.1 and 7.3.3 |
 | API description | [`openapi.yaml`](openapi/openapi.yaml) | OpenAPI 3.1 |
+| Change control and release evidence | [change-control.md](docs/change-control.md) | IEC 62304, 5.8, 6.2, and 8.2 |
+| Evidence checker with an AI module | [evidence-checker.md](docs/evidence-checker.md) | ISO 14971, 7.2 |
 | List of automated checks | [checks.md](docs/checks.md) | Both |
 | Knowledge base and search check | [knowledge-base.md](docs/knowledge-base.md) | None |
 | MCP server for AI agents | [MCP server page](docs/mcp-server.md) | None |
@@ -95,6 +97,8 @@ To try the screen, run `make demo` and open the address that it prints.
 - **Generated pages in the repository.** A pull request shows the effect of a change on the documents. A check fails if the pages are out of date.
 - **Results instead of promises.** The traceability of the results comes from the tests that ran. A failed, skipped, or deleted test fails the build, and the message names the affected risk.
 - **Tests for the checks.** Each test breaks one valid record and expects an error, so a check that stops working is noticed.
+- **A decision for each affected record.** A changed requirement needs a reason for each linked risk, item, and test. Passed tests alone do not show that the documents agree.
+- **The model proposes, a person decides.** A finding needs exact quotes, and it stays open until a person decides.
 - **Records as chunks.** Each record becomes one chunk with its links to requirements, risks, and tests, so an AI assistant can cite an exact source.
 - **Search check without an API key.** The embedding model runs in the workflow, so each pull request can run the check at no cost.
 - **Proof before an answer.** Search scores do not show whether the documents answer a question. The MCP server therefore checks an exact quote for each statement, and tells the agent to refuse if there is none.
@@ -106,7 +110,7 @@ To try the screen, run `make demo` and open the address that it prints.
 - `cuffnote/` is a demonstration with data in memory. It has no database and no identity provider. The entry screen is a web page in place of the React Native app from the SOUP list, and the clinician portal has no screen. The browser tests use the window sizes of phones, but no real phone.
 - The search check covers finding the source. The MCP server checks quotes. No workflow runs a language model. In [one manual run](docs/agent-evaluation.md), Claude Sonnet answered 22 of 22 questions correctly and refused 22 of 22 questions without an answer. This sample is too small to predict an error rate.
 - The safety class (C) and the MDR class (IIa) are provisional.
-- The repository covers a part of IEC 62304 and ISO 14971. Detailed design, release, maintenance, and problem resolution records are missing.
+- The repository covers a part of IEC 62304 and ISO 14971. Detailed design, maintenance, and problem resolution records are missing. The release evidence is an example, and no version is released.
 
 ## Local use
 
@@ -116,7 +120,8 @@ You need Python 3.12 or later, Node.js 22 or later, and [Vale](https://vale.sh) 
 2. Edit a file in `data/`. The files in `templates/` contain empty entries with comments.
 3. Run `make render` to update the generated pages.
 4. Run `make test` to run the test cases and write `build/trace-report.md`. To use an installed Chromium, set `CUFFNOTE_BROWSER` to its path.
-5. Run `make all` to run the checks, build the knowledge base in `build/`, and build the site in `site/`.
+5. Run `make impact` to check a changed requirement against `origin/main`, and `make release` to collect the release evidence.
+6. Run `make all` to run the checks, build the knowledge base in `build/`, and build the site in `site/`.
 
 To try the search, run `python scripts/kb.py search "Can I submit values in kPa?"`. The first run downloads an embedding model of 80 MB.
 
@@ -126,7 +131,8 @@ To connect an AI agent, see [MCP server](docs/mcp-server.md). Claude Code finds 
 
 | Path | Content |
 | --- | --- |
-| `data/` | Requirements, risks, test cases, software items, SOUP, and project policy |
+| `data/` | Requirements, risks, change requests, test cases, software items, SOUP, and project policy |
+| `evidence/` | Findings with their decisions, and public legal text |
 | `templates/` | Empty records and plans with guidance |
 | `schemas/` | JSON Schema for each record type |
 | `openapi/` | API description |
@@ -135,6 +141,9 @@ To connect an AI agent, see [MCP server](docs/mcp-server.md). Claude Code finds 
 | `styles/` | Vale rules |
 | `scripts/samd.py` | Checks and page generator |
 | `scripts/trace_results.py` | Traceability from test results to requirements and risks |
+| `scripts/impact.py` | Records that a changed requirement affects, and the check of the change request |
+| `scripts/evidence.py` | Evidence chains, and gap findings of a language model |
+| `scripts/release_evidence.py` | Package with the evidence for one version |
 | `scripts/kb.py` | Knowledge base, search, and search check |
 | `scripts/mcp_server.py` | MCP server for AI agents |
 | `knowledge-base/` | Reference questions and answers, questions without an answer, and the recorded agent run |

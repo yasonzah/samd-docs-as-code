@@ -20,6 +20,10 @@ Each pull request runs these checks. A failed check fails the workflow.
 | Source files | Files in `cuffnote/` without a software item, and items that name a missing file | Project rule |
 | Test cases | Behavior of the demonstration that differs from the expected result or from the API description | IEC 62304, 5.7.1 |
 | Test results | Automated test cases without an executed test, tests without a test case, and failed or skipped tests | IEC 62304, 5.7.4, and ISO 14971, 7.2 |
+| Evidence chains | Risk controls without a passed test, with the path from the requirement to the result | ISO 14971, 7.2 |
+| [Change control](change-control.md) | Changed requirements without a change request, affected records without a decision, and old values in linked records | IEC 62304, 6.2 and 8.2 |
+| [Findings](evidence-checker.md) | Proposed gaps without an exact quote, and decisions without a name and a reason | Project rule |
+| Version | A risk management plan for another version | Project rule |
 | Generated pages | Pages that do not match the records | Project rule |
 | Language | Vague words, wrong modal verbs, inconsistent terms, and spelling | Project rule |
 | Site | Broken links between pages | Project rule |

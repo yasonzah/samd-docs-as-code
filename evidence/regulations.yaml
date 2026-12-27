@@ -1,0 +1,44 @@
+# Public legal text that a gap finding can cite. IEC and ISO standards are protected
+# by copyright, so this file contains no text from them.
+# Regulation (EU) 2017/745 as adopted on 5 April 2017. Later amendments are not included.
+source: https://www.legislation.gov.uk/eur/2017/745/annex/I/2017-04-05
+clauses:
+  - id: MDR-I-14.2d
+    title: Regulation (EU) 2017/745, Annex I, section 14.2(d)
+    text: >-
+      the risks associated with the possible negative interaction between software and the IT
+      environment within which it operates and interacts
+  - id: MDR-I-17.1
+    title: Regulation (EU) 2017/745, Annex I, section 17.1
+    text: >-
+      Devices that incorporate electronic programmable systems, including software, or software
+      that are devices in themselves, shall be designed to ensure repeatability, reliability and
+      performance in line with their intended use. In the event of a single fault condition,
+      appropriate means shall be adopted to eliminate or reduce as far as possible consequent risks
+      or impairment of performance.
+  - id: MDR-I-17.2
+    title: Regulation (EU) 2017/745, Annex I, section 17.2
+    text: >-
+      For devices that incorporate software or for software that are devices in themselves, the
+      software shall be developed and manufactured in accordance with the state of the art taking
+      into account the principles of development life cycle, risk management, including information
+      security, verification and validation.
+  - id: MDR-I-17.3
+    title: Regulation (EU) 2017/745, Annex I, section 17.3
+    text: >-
+      Software referred to in this Section that is intended to be used in combination with mobile
+      computing platforms shall be designed and manufactured taking into account the specific
+      features of the mobile platform (e.g. size and contrast ratio of the screen) and the external
+      factors related to their use (varying environment as regards level of light or noise).
+  - id: MDR-I-17.4
+    title: Regulation (EU) 2017/745, Annex I, section 17.4
+    text: >-
+      Manufacturers shall set out minimum requirements concerning hardware, IT networks
+      characteristics and IT security measures, including protection against unauthorised access,
+      necessary to run the software as intended.
+  - id: MDR-I-18.4
+    title: Regulation (EU) 2017/745, Annex I, section 18.4
+    text: >-
+      Devices intended to monitor one or more clinical parameters of a patient shall be equipped
+      with appropriate alarm systems to alert the user of situations which could lead to death or
+      severe deterioration of the patient's state of health.

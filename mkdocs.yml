@@ -17,6 +17,8 @@ nav:
   - Traceability matrix: generated/traceability.md
   - API reference: api/index.md
   - Automated checks: checks.md
+  - Change control: change-control.md
+  - Evidence checker: evidence-checker.md
   - Knowledge base: knowledge-base.md
   - MCP server: mcp-server.md
   - Agent evaluation: agent-evaluation.md

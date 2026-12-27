@@ -14,11 +14,11 @@ Development follows a V-model with short iterations. Each iteration adds a set o
 | Implementation | Source code and unit test records | Demonstration only |
 | Integration | Integration test records | Not started |
 | System testing | System test records | Automated test cases run on the demonstration |
-| Release | Release record with version, known residual anomalies, and build procedure | Not started |
+| Release | [Release evidence](change-control.md#release-evidence) with version, commit, SBOM, test results, and open points | Created for each workflow run. No version is released. |
 
 The [traceability matrix](generated/traceability.md) links system requirements, software requirements, system tests, and risk controls.
 
-Anomalies are recorded as issues in GitHub. Each issue states the affected version, the effect on safety, and the decision. A change request is opened before an approved item changes.
+Anomalies are recorded as issues in GitHub. Each issue states the affected version, the effect on safety, and the decision. A change request in `data/change-requests.yaml` covers each change of a software requirement. It states a decision for each affected record.
 
 ## Plan updates
 
@@ -71,6 +71,8 @@ Published anomaly lists of SOUP are evaluated before each release and before eac
 | Risk table | Records risks and controls | `data/risks.yaml` |
 | Test cases | Define the system tests | `data/test-cases.yaml`, `tests/system/` |
 | Test report | Records the results for each requirement and risk control | Workflow artifact `test-report` |
+| Change requests | Record the reason and the impact of a change | `data/change-requests.yaml` |
+| Release evidence | Collects the evidence for one version | Workflow artifact `release-evidence` |
 
 The author changes a document in a branch. A second person reviews it in a pull request. The merge into `main` records the approval.
 

@@ -25,6 +25,8 @@ CuffNote collects blood pressure readings that adults with diagnosed hypertensio
 | [Traceability matrix](generated/traceability.md) | IEC 62304, clauses 5.1.1 and 7.3.3 |
 | [API reference](api/index.md) | None |
 | [Automated checks](checks.md) | None |
+| [Change control and release evidence](change-control.md) | IEC 62304, clauses 5.8, 6.2, and 8.2 |
+| [Evidence checker](evidence-checker.md) | None |
 | [Knowledge base](knowledge-base.md) | None |
 | [MCP server](mcp-server.md) | None |
 | [Agent evaluation](agent-evaluation.md) | None |

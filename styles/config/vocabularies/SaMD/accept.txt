@@ -26,3 +26,5 @@ HTTPS
 Git
 MCP
 Claude
+SBOM
+CycloneDX

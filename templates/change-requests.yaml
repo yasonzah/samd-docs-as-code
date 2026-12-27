@@ -1,0 +1,8 @@
+# Copy this entry to data/change-requests.yaml and replace each TODO.
+- id: CR-001
+  title: TODO what changes
+  reason: TODO why the change is necessary, and why the new value is correct
+  changes: [SRS-001]             # Each requirement that changes
+  impact:                        # One line for each record that `scripts/impact.py show` lists
+    - {id: RISK-001, decision: no_change, reason: TODO why the record stays as it is}
+    - {id: TC-001, decision: updated, reason: TODO what changed in the record}
