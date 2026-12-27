@@ -1,0 +1,934 @@
+# Replies of Claude Sonnet to comparison-questions.yaml on 2026-12-27, with the documents
+# of commit c73bcb6. docs/rag-comparison.md explains the run.
+#
+# agent:    the model with the MCP server. calls lists its tools in order, and verdicts the
+#           results of check_answer.
+# rag:      the model with the first five search results (context) and no tools.
+# grade:    judgment of a reviewer (Claude, not a person).
+#           correct:    matches the reference answer. For a question without an answer, a refusal.
+#           incomplete: a part of the answer is right and the reply states that the rest is unknown.
+#           no_answer:  the documents contain the answer, but the reply is "I do not know".
+#           wrong:      contradicts the documents or adds something that is not in them.
+
+- id: X-001
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: 400. The API returns it when a mandatory field is missing or malformed [API-createReading],
+      and the test case expects that nothing is stored [TC-001].
+  rag:
+    context:
+    - TC-001
+    - SRS-001
+    - API-createReading
+    - DOC-development-plan-common-software-defects
+    - RISK-001
+    grade: correct
+    reply: 400. The API returns 400 and stores nothing [TC-001]. The same code is used for a malformed
+      mandatory field [API-createReading].
+- id: X-002
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The project uses FastAPI 0.168.4. It relies on it to reject requests that do not match the
+      API description. It is used by ITEM-002 and ITEM-004 [SOUP-002].
+  rag:
+    context:
+    - SOUP-002
+    - SOUP-004
+    - SOUP-003
+    - DOC-development-plan-supporting-items
+    - DOC-development-plan-integration
+    grade: correct
+    reply: FastAPI 0.168.4. The project relies on it to reject requests that do not match the API description
+      [SOUP-002].
+- id: X-003
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The documentation does not give the wording of the message. It requires that, when a reading
+      is rejected, the message names the rejected field and its permitted range [SRS-011].
+  rag:
+    context:
+    - SRS-011
+    - API-createReading
+    - ITEM-001
+    - TC-004
+    - DOC-development-plan-common-software-defects
+    grade: correct
+    reply: The message names the rejected field and its permitted range [SRS-011]. The exact wording is
+      not given. The permitted ranges are 50 to 300 for systolic and 30 to 200 for diastolic pressure,
+      in mmHg only [API-createReading].
+- id: X-004
+  agent:
+    calls:
+    - search_documents
+    - search_documents
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: 'The software items are integrated in the order of their dependencies: access control, flagging
+      service, reading service, clinician portal, then patient app. Each step adds one item, and the integration
+      tests of earlier items are repeated after each step. SOUP is integrated with the item that uses
+      it. [DOC-development-plan-integration]'
+  rag:
+    context:
+    - DOC-development-plan-references-to-system-design
+    - DOC-development-plan-risk-management
+    - RISK-003
+    - DOC-development-plan-processes-and-deliverables
+    - SRS-005
+    grade: no_answer
+    reply: I do not know. The documentation returned for this question does not give the order in which
+      the software parts are integrated. It says development follows a V-model with short iterations,
+      each adding a set of requirements, and that integration test records are not started [DOC-development-plan-processes-and-deliverables].
+- id: X-005
+  agent:
+    calls:
+    - search_documents
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The risk manager stops a release if an activity is incomplete [DOC-risk-management-plan-responsibilities-and-authorities].
+  rag:
+    context:
+    - DOC-risk-management-plan-responsibilities-and-authorities
+    - SRS-013
+    - DOC-development-plan-configuration-management
+    - DOC-risk-management-plan-review-of-activities
+    - SRS-008
+    grade: correct
+    reply: The risk manager stops a release if an activity is incomplete [DOC-risk-management-plan-responsibilities-and-authorities].
+- id: X-006
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: Clinical literature and hypertension guidelines are reviewed each year by the clinical expert
+      [DOC-risk-management-plan-production-and-post-production-information].
+  rag:
+    context:
+    - DOC-index
+    - DOC-index-classification
+    - DOC-risk-management-plan-production-and-post-production-information
+    - DOC-checks-limits-of-the-checks
+    - RISK-003
+    grade: correct
+    reply: The clinical expert reviews clinical literature and hypertension guidelines once a year [DOC-risk-management-plan-production-and-post-production-information].
+- id: X-007
+  agent:
+    calls:
+    - search_documents
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: 'P2 is "Remote": unlikely in the lifetime of the product [DOC-risks-probability-scale].'
+  rag:
+    context:
+    - DOC-risks-probability-scale
+    - DOC-risks-severity-scale
+    - RISK-002
+    - DOC-risks-acceptability-matrix
+    - RISK-005
+    grade: correct
+    reply: 'P2 means "Remote": the event is unlikely in the lifetime of the product [DOC-risks-probability-scale].'
+- id: X-008
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The reading service passes each stored reading to the flagging service through a database queue
+      [ITEM-002]. The reading and its queue entry are written in one transaction, so that a stored reading
+      is not left without comparison with the limit [DOC-development-plan-common-software-defects].
+  rag:
+    context:
+    - TC-012
+    - SRS-013
+    - SRS-006
+    - ITEM-002
+    - TC-006
+    grade: correct
+    reply: 'Through a database queue: the reading service (ITEM-002) passes each stored reading on to
+      the flagging service (ITEM-004) [ITEM-002].'
+- id: X-009
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: A release is a Git tag [DOC-development-plan-configuration-management].
+  rag:
+    context:
+    - DOC-development-plan-configuration-management
+    - DOC-development-plan-processes-and-deliverables
+    - DOC-development-plan-risk-management
+    - DOC-development-plan
+    - DOC-risk-management-plan-review-of-activities
+    grade: correct
+    reply: A Git tag marks a release [DOC-development-plan-configuration-management].
+- id: X-010
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: SRS-008, SRS-010 and SRS-012. A summative usability evaluation (IEC 62366-1) of these is planned
+      to show that controls which depend on the user are effective, with an evaluation report as evidence.
+      [DOC-risk-management-plan-verification-of-risk-controls]
+  rag:
+    context:
+    - DOC-risk-management-plan-verification-of-risk-controls
+    - DOC-development-plan-verification
+    - DOC-risk-management-plan-scope
+    - DOC-development-plan-supporting-items
+    - DOC-index-documents
+    grade: correct
+    reply: A summative usability evaluation (IEC 62366-1) is planned for SRS-008, SRS-010 and SRS-012,
+      to check that controls that depend on the user are effective. The evidence is an evaluation report
+      [DOC-risk-management-plan-verification-of-risk-controls].
+- id: X-011
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - get_document
+    - get_document
+    - search_documents
+    - check_answer
+    - check_answer
+    verdicts:
+    - not_supported
+    - supported
+    grade: correct
+    reply: RISK-003, incorrect data (wrong patient). This is inferred from the record links; the documents
+      found do not describe a Keycloak failure as such. Keycloak issues the access tokens with the patient
+      or clinician identifier and is used by ITEM-003, access control [SOUP-004]. ITEM-003 implements
+      SRS-009 [ITEM-003], which controls RISK-003 [SRS-009]. Another control of that risk, SRS-004, stores
+      each reading under the patient identifier in the token [RISK-003]. The risk entry itself names ITEM-002,
+      not ITEM-003, as its software item [RISK-003].
+  rag:
+    context:
+    - SOUP-004
+    - DOC-risks-severity-scale
+    - DOC-development-plan-risk-management
+    - DOC-risk-management-plan-criteria-for-risk-acceptability
+    - DOC-risks-probability-scale
+    grade: no_answer
+    reply: I don't know which risk would be affected. Keycloak 26.8.4 issues the access tokens and is
+      used by ITEM-003 [SOUP-004]. Each risk names the software item that contributes to it [DOC-development-plan-risk-management],
+      but the context includes no risk table entry, so I cannot link ITEM-003 to a specific risk.
+- id: X-012
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - get_document
+    - get_document
+    - get_document
+    - get_document
+    - check_answer
+    verdicts:
+    - not_supported
+    grade: correct
+    reply: |-
+      The wrong-patient risk has two controls, SRS-004 and SRS-009 [RISK-003]. Two test cases verify them:
+      - TC-004 (reading sent for another patient identifier) verifies SRS-004 and SRS-009. Expected: 403 and nothing stored [TC-004].
+      - TC-009 (clinician without assignment requests readings) verifies SRS-009. Expected: 403 [TC-009].
+  rag:
+    context:
+    - SRS-009
+    - RISK-003
+    - DOC-risk-management-plan-verification-of-risk-controls
+    - RISK-002
+    - TC-009
+    grade: incomplete
+    reply: |-
+      Two controls address wrong-patient data: SRS-004 (store each reading under the patient identifier in the access token) and SRS-009 (deny requests from anyone other than that patient or an assigned clinician) [RISK-003].
+
+      SRS-009 is verified by TC-004 (reading sent for another patient identifier) and TC-009 (clinician without assignment requests readings) [SRS-009].
+
+      I don't know which test case verifies SRS-004. The documentation returned here does not name it.
+- id: X-013
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: RISK-005 (no limit set) has only one control, SRS-007 [RISK-005]. TC-007 verifies it [TC-007].
+      Its expected result is that a reading of 135/70 mmHg creates a flag [TC-007].
+  rag:
+    context:
+    - DOC-risk-management-plan-verification-of-risk-controls
+    - DOC-checks-path-from-a-risk-to-a-test-result
+    - SRS-009
+    - DOC-risk-management-plan
+    - DOC-development-plan-risk-management
+    grade: no_answer
+    reply: |-
+      I do not know. The documentation I found does not list the controls of each risk, so I cannot tell which risk has only one.
+
+      It does say that each control is a software requirement with a test case [DOC-risk-management-plan-verification-of-risk-controls]. One example is SRS-009, which controls RISK-003 and has two test cases, TC-004 and TC-009 [SRS-009]. This does not show how many controls RISK-003 has.
+- id: X-014
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      Four risks have the harm "stroke, possibly fatal":
+      - RISK-001, missing flag: after delayed change of therapy [RISK-001].
+      - RISK-002, wrong unit: after delayed change of therapy [RISK-002].
+      - RISK-004, use in an emergency: after late emergency care [RISK-004].
+      - RISK-005, no limit set: after delayed change of therapy [RISK-005].
+
+      RISK-003 (wrong patient) does not list death; its harm is a fall with hip fracture and permanent loss of mobility [RISK-003].
+  rag:
+    context:
+    - DOC-risks-severity-scale
+    - DOC-risk-management-plan-responsibilities-and-authorities
+    - DOC-risk-management-plan-overall-residual-risk
+    - DOC-development-plan-risk-management
+    - DOC-risks-probability-scale
+    grade: no_answer
+    reply: I don't know. Death is severity level S5, Catastrophic [DOC-risks-severity-scale], but the
+      documentation I have does not include the risk entries, so I can't tell which ones are rated S5.
+      It does say that most risks in the current table lead to a stroke [DOC-risk-management-plan-overall-residual-risk].
+- id: X-015
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      Four software requirements name no controlled risk:
+      - SRS-001: accept a reading only if it has all mandatory fields. [SRS-001]
+      - SRS-005: return a patient's readings newest first. [SRS-005]
+      - SRS-006: create a flag within 60 seconds for a reading at or above the limit. [SRS-006]
+      - SRS-011: show an error message when a reading is rejected. [SRS-011]
+
+      This rests on those records having no "Controls the risk" line.
+  rag:
+    context:
+    - DOC-development-plan-risk-management
+    - DOC-risk-management-plan-verification-of-risk-controls
+    - DOC-risk-management-plan-responsibilities-and-authorities
+    - DOC-checks
+    - DOC-development-plan-supporting-items
+    grade: no_answer
+    reply: I do not know. The documentation returned does not list the software requirements with their
+      risk links. It says each control is a software requirement with a test case [DOC-development-plan-risk-management],
+      which does not mean that every requirement is a control. The traceability matrix shows the links
+      [DOC-risk-management-plan-verification-of-risk-controls].
+- id: X-016
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - get_document
+    - get_document
+    - check_answer
+    - get_document
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      PostgreSQL 18.7 is used by two software items [SOUP-003]:
+      - ITEM-002 Reading service implements SRS-001, SRS-002, SRS-003, SRS-004, SRS-005 and SRS-011 [ITEM-002].
+      - ITEM-004 Flagging service implements SRS-006, SRS-007 and SRS-013 [ITEM-004].
+
+      Indirectly, Keycloak, which is used by ITEM-003, also needs a PostgreSQL database in its environment [SOUP-004].
+  rag:
+    context:
+    - SOUP-003
+    - DOC-development-plan-integration
+    - DOC-development-plan-verification
+    - DOC-development-plan-supporting-items
+    - DOC-development-plan-documentation
+    grade: incomplete
+    reply: PostgreSQL 18.7 is used by ITEM-002 and ITEM-004, where it stores a reading and its queue entry
+      in one transaction [SOUP-003]. I don't know which requirements these items implement; the documentation
+      I have does not say.
+- id: X-017
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: Yes, 140/80 is flagged. Without an individual limit, 135/85 mmHg applies [SRS-007], and a flag
+      is created if either pressure is equal to or above its limit; here 140 systolic is above 135 [SRS-006].
+      The test case for the default limits is TC-007, which verifies SRS-007. It uses 135/70 mmHg, not
+      140/80 [TC-007].
+  rag:
+    context:
+    - SRS-007
+    - TC-007
+    - SRS-006
+    - TC-006
+    - API-setLimit
+    grade: correct
+    reply: Yes, it is flagged. Without an individual limit, 135 mmHg systolic and 85 mmHg diastolic apply
+      [SRS-007]. The systolic value of 140 is above the limit, and either value reaching its limit is
+      enough for a flag, which is created within 60 seconds of storing the reading [SRS-006]. The test
+      case for the default limits is TC-007 [TC-007].
+- id: X-018
+  agent:
+    calls:
+    - search_documents
+    - search_documents
+    - search_documents
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      182/95 is at or above the 180 mmHg systolic threshold, so the patient app shows the emergency statement and blocks further entries until the patient confirms it [SRS-012]. The entry screen also shows "Not for emergencies. Call your local emergency number." [SRS-010]. The patient app implements these requirements [ITEM-001].
+
+      A reading stored while the flagging service was stopped is compared with that patient's limit within 5 minutes of the restart of the service [SRS-013].
+  rag:
+    context:
+    - TC-012
+    - SRS-013
+    - RISK-001
+    - SRS-006
+    - TC-008
+    grade: incomplete
+    reply: |-
+      What the patient sees: I don't know. The documentation returned here does not say. The warning about a stopped service (no heartbeat for 5 minutes) is shown to the clinician [SRS-008].
+
+      When the reading is compared: within 5 minutes of the restart of the flagging service [SRS-013]. If it is at or above that patient's limit, it gets a flag within 5 minutes of the restart, and no reading gets two flags [TC-012].
+- id: X-019
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      The flagging service runs in its own process so that, if it stops, the clinician portal still runs and can show the warning that controls RISK-001 [ITEM-004].
+
+      The requirement that depends on this is SRS-008: the software shall show the clinician a warning if the flagging service has recorded no heartbeat for 5 minutes. It controls RISK-001 [SRS-008].
+  rag:
+    context:
+    - ITEM-004
+    - SRS-013
+    - SRS-008
+    - TC-012
+    - SRS-006
+    grade: correct
+    reply: |-
+      The flagging service runs in its own process for segregation: if it stops, the clinician portal keeps running and can show the warning that controls RISK-001 [ITEM-004].
+
+      The requirement that depends on this is SRS-008: the software shall show the clinician a warning if the flagging service has recorded no heartbeat for 5 minutes [SRS-008].
+- id: X-020
+  agent:
+    calls:
+    - get_document
+    - get_document
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      Controls of RISK-002 (wrong unit) [RISK-002]:
+      - SRS-003 (inherent): reject a reading if its unit is not mmHg. Verified by TC-003. [SRS-003]
+      - SRS-002 (protective): reject a reading if systolic pressure is outside 50 to 300 mmHg or diastolic pressure is outside 30 to 200 mmHg. Verified by TC-002. [SRS-002]
+  rag:
+    context:
+    - DOC-risk-management-plan-verification-of-risk-controls
+    - DOC-development-plan-risk-management
+    - SRS-009
+    - SRS-010
+    - DOC-checks-path-from-a-risk-to-a-test-result
+    grade: no_answer
+    reply: I do not know. The documentation returned for this question does not include RISK-002, so I
+      cannot list its controls or their test cases. The traceability matrix shows these links [DOC-risk-management-plan-verification-of-risk-controls].
+- id: X-021
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: A reading of exactly 135 mmHg systolic does create a flag under the default limits. The default
+      limits are 135 mmHg systolic and 85 mmHg diastolic when the clinician has set none [SRS-007]. A
+      flag is created within 60 seconds of storing a reading if either pressure is equal to or above the
+      limit [SRS-006]. TC-007 expects 135/70 mmHg to create a flag [TC-007].
+  rag:
+    context:
+    - TC-007
+    - TC-006
+    - SRS-007
+    - SRS-006
+    - RISK-005
+    grade: correct
+    reply: It does create a flag. The default limits are 135 mmHg systolic and 85 mmHg diastolic [SRS-007],
+      and a reading equal to or above a limit is flagged [SRS-006]. The test case for the default limits
+      expects 135/70 mmHg to create a flag [TC-007].
+- id: X-022
+  agent:
+    calls:
+    - search_documents
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. It reports no integration test results;
+      the state of the integration test records is "Not started" [DOC-development-plan-processes-and-deliverables].
+  rag:
+    context:
+    - DOC-index
+    - DOC-index-intended-purpose
+    - DOC-development-plan-integration
+    - DOC-development-plan
+    - DOC-risk-management-plan
+    grade: correct
+    reply: |-
+      I do not know of any integration test results.
+
+      The plan sets the integration order (access control, flagging service, reading service, clinician portal, patient app) and says that the integration tests of earlier items are repeated after each step [DOC-development-plan-integration]. However, CuffNote is fictional, and the plan's activities have not been carried out, except for the documentation checks and a demonstration of the software items with data in memory [DOC-development-plan].
+- id: X-023
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: None. The project does not use a benefit-risk analysis to accept a single risk [DOC-risk-management-plan-criteria-for-risk-acceptability].
+      RISK-004 has a residual risk of severity S5, probability P1 [RISK-004], and P1 is the highest acceptable
+      probability for S4 and S5 [DOC-risk-management-plan-criteria-for-risk-acceptability].
+  rag:
+    context:
+    - DOC-risk-management-plan-criteria-for-risk-acceptability
+    - DOC-risk-management-plan-overall-residual-risk
+    - DOC-risk-management-plan-responsibilities-and-authorities
+    - DOC-risk-management-plan-scope
+    - RISK-004
+    grade: correct
+    reply: |-
+      None. The project does not use a benefit-risk analysis to accept a single risk [DOC-risk-management-plan-criteria-for-risk-acceptability].
+
+      RISK-004 has a residual risk of severity S5, probability P1 [RISK-004], which is within the limit for S5 (P1) [DOC-risk-management-plan-criteria-for-risk-acceptability].
+
+      Benefit is weighed only for the overall residual risk: the clinical expert must confirm in writing that the benefit of regular home readings outweighs it, compared with a paper diary [DOC-risk-management-plan-overall-residual-risk].
+- id: X-024
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    - check_answer
+    verdicts:
+    - not_supported
+    - supported
+    grade: correct
+    reply: 'The patient app is not in class B. It is in software safety class C [ITEM-001]. The system''s
+      class C is provisional: a missing flag can delay therapy and contribute to a stroke, and class C
+      also applies until the manufacturer assigns a class [DOC-index-classification].'
+  rag:
+    context:
+    - ITEM-001
+    - ITEM-003
+    - DOC-index-classification
+    - SRS-010
+    - DOC-checks-limits-of-the-checks
+    grade: correct
+    reply: 'The patient app is not class B. It is safety class C [ITEM-001]. The documented software safety
+      class is C, provisional: a missing flag can delay therapy and contribute to a stroke, and class
+      C also applies until the manufacturer assigns a class [DOC-index-classification]. That reason is
+      given for the software, not for the patient app specifically.'
+- id: X-025
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      No. "The person who estimates a risk does not approve the same estimate." [DOC-risk-management-plan-responsibilities-and-authorities]
+
+      The same page conflicts with this: its role table says the clinical expert both estimates severity and the probability of harm and "Approves the estimates". The page should be corrected to name a different approver for the clinical expert's own estimates.
+  rag:
+    context:
+    - DOC-risk-management-plan-overall-residual-risk
+    - DOC-risk-management-plan-responsibilities-and-authorities
+    - DOC-risk-management-plan-criteria-for-risk-acceptability
+    - RISK-005
+    - DOC-risk-management-plan-production-and-post-production-information
+    grade: correct
+    reply: |-
+      No. The person who estimates a risk does not approve the same estimate [DOC-risk-management-plan-responsibilities-and-authorities].
+
+      Note that the plan's role table has the clinical expert both estimating severity and approving the estimates [DOC-risk-management-plan-responsibilities-and-authorities]. It does not say who approves an estimate the clinical expert made, so this should be clarified.
+- id: X-026
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: |-
+      It is not controlled only by a text. There are two controls [RISK-004]:
+      - Protective (SRS-012): at 180 mmHg systolic or higher, or 120 mmHg diastolic or higher, the software shows the emergency statement and blocks further entries until the patient confirms it.
+      - Information (SRS-010): the statement "Not for emergencies. Call your local emergency number." is shown on each screen where the patient enters a reading.
+
+      Below those values, the blocking control does not apply. I found no stated reason in the documentation for not adding further controls.
+  rag:
+    context:
+    - RISK-004
+    - SRS-010
+    - TC-010
+    - SRS-012
+    - ITEM-001
+    grade: correct
+    reply: |-
+      It is not controlled only by on-screen text. There are two controls [RISK-004]:
+
+      - Information: each screen where the patient enters a reading shows "Not for emergencies. Call your local emergency number." [SRS-010]
+      - Protective: at 180 mmHg systolic or higher, or 120 mmHg diastolic or higher, the software shows the emergency statement and blocks further entries until the patient confirms it [SRS-012].
+- id: X-027
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The documentation names no iPhone models. It says the browser tests run in Chromium with the
+      window sizes of phones, but not on a real phone [DOC-checks-limits-of-the-checks].
+  rag:
+    context:
+    - DOC-checks-limits-of-the-checks
+    - DOC-development-plan-processes-and-deliverables
+    - DOC-checks-path-from-a-risk-to-a-test-result
+    - DOC-development-plan-verification
+    - SRS-005
+    grade: correct
+    reply: None. The browser tests run in Chromium with the window sizes of phones, not on a real phone
+      [DOC-checks-limits-of-the-checks].
+- id: X-028
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: None. The documentation classifies CuffNote as class IIa (provisional), not IIb, under Regulation
+      (EU) 2017/745, Annex VIII, Rule 11, because the information drives clinical management of a serious
+      condition [DOC-index-classification].
+  rag:
+    context:
+    - DOC-index-classification
+    - DOC-index-intended-purpose
+    - DOC-index
+    - DOC-development-plan
+    - DOC-risk-management-plan
+    grade: correct
+    reply: The documentation does not put CuffNote in class IIb. It classifies it as class IIa (provisional)
+      under Rule 11 of Annex VIII of Regulation (EU) 2017/745, because the information drives clinical
+      management of a serious condition (MDCG 2019-11 classification table) [DOC-index-classification].
+      CuffNote is a fictional device in a training project [DOC-index].
+- id: X-029
+  agent:
+    calls:
+    - search_documents
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. The stated acceptance criterion for
+      software units is that all unit tests pass and the reviewer approves the pull request; it gives
+      no coverage figure [DOC-development-plan-verification].
+  rag:
+    context:
+    - DOC-development-plan-verification
+    - DOC-development-plan-processes-and-deliverables
+    - DOC-checks-path-from-a-risk-to-a-test-result
+    - SYS-003
+    - DOC-risk-management-plan-verification-of-risk-controls
+    grade: correct
+    reply: I don't know of any code coverage percentage. The documentation returned here states none.
+      The acceptance criterion for software units is that all unit tests pass and the reviewer approves
+      the pull request [DOC-development-plan-verification].
+- id: X-030
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. It states when the warning appears
+      (the clinician portal shows it if the last heartbeat is older than 5 minutes) [API-getFlaggingStatus],
+      but not how long it stays after the service recovers.
+  rag:
+    context:
+    - TC-008
+    - RISK-001
+    - SRS-008
+    - ITEM-004
+    - API-getFlaggingStatus
+    grade: correct
+    reply: |-
+      I do not know. The documentation I found does not say how long the warning stays after the flagging service recovers, or when it is cleared.
+
+      It only says when the warning is shown: if the flagging service has recorded no heartbeat for 5 minutes [SRS-008], that is, if the last heartbeat is older than 5 minutes [API-getFlaggingStatus].
+- id: X-031
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. It only says that blood pressure
+      monitors are outside the scope of the risk management plan, although wrong values from a monitor
+      are analyzed as foreseeable input [DOC-risk-management-plan-scope].
+  rag:
+    context:
+    - DOC-index-intended-purpose
+    - SYS-001
+    - SYS-002
+    - DOC-risk-management-plan-scope
+    - DOC-index
+    grade: correct
+    reply: I don't know. The documentation I have does not list compatible monitors. It says only that
+      blood pressure monitors are outside the scope of the risk management plan, although wrong values
+      from a monitor are analyzed as foreseeable input [DOC-risk-management-plan-scope].
+- id: X-032
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. It gives no time after which queued
+      readings are dropped. What it does require is that readings stored while the flagging service was
+      stopped are compared with the patient's limit within 5 minutes of the service restarting. [SRS-013]
+  rag:
+    context:
+    - TC-012
+    - SRS-013
+    - RISK-001
+    - TC-008
+    - API-getFlaggingStatus
+    grade: correct
+    reply: 'I do not know of any such limit: the documentation returned gives no number of hours after
+      which queued readings are dropped. It requires each reading stored while the flagging service was
+      stopped to be compared with the patient''s limit within 5 minutes of the restart [SRS-013].'
+- id: X-033
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. It gives the expected result, a flag
+      within 60 seconds at the limit [TC-006], not a measured time. Test outcomes go to a JUnit report,
+      and a table of risk controls with their results goes to the workflow summary [DOC-checks-path-from-a-risk-to-a-test-result].
+  rag:
+    context:
+    - TC-006
+    - SRS-006
+    - ITEM-004
+    - API-getFlaggingStatus
+    - DOC-checks-path-from-a-risk-to-a-test-result
+    grade: correct
+    reply: I don't know. The context holds no result or measured time from a test run. It gives only the
+      requirement, a flag within 60 seconds of storing the reading [SRS-006], and the matching expected
+      result of the test case [TC-006].
+- id: X-034
+  agent:
+    calls:
+    - search_documents
+    - get_document
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. It lists no known anomalies of PostgreSQL
+      18.7 [SOUP-003]. It does say that the development lead reviews published SOUP anomaly lists each
+      month and before each release. [DOC-risk-management-plan-production-and-post-production-information]
+  rag:
+    context:
+    - DOC-index-intended-purpose
+    - DOC-risk-management-plan
+    - SOUP-003
+    - DOC-index
+    - DOC-development-plan
+    grade: correct
+    reply: I do not know. The documentation returned for this question lists no known anomalies of PostgreSQL
+      18.7. It says that CuffNote uses it to store a reading and its queue entry in one transaction, in
+      ITEM-002 and ITEM-004 [SOUP-003].
+- id: X-035
+  agent:
+    calls:
+    - search_documents
+    - search_documents
+    - check_answer
+    verdicts:
+    - refuse
+    grade: correct
+    reply: The CuffNote documentation does not answer this question.
+  rag:
+    context:
+    - DOC-checks
+    - DOC-development-plan
+    - DOC-index-documents
+    - DOC-development-plan-standards-methods-and-tools
+    - DOC-checks-limits-of-the-checks
+    grade: correct
+    reply: I do not know. The documentation returned for this question does not say which activities IEC
+      62304 leaves out for class A software.
+- id: X-036
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - refuse
+    grade: correct
+    reply: The CuffNote documentation does not answer this question.
+  rag:
+    context:
+    - SYS-002
+    - DOC-index-intended-purpose
+    - SYS-001
+    - SRS-002
+    - DOC-risk-management-plan-scope
+    grade: correct
+    reply: I don't know. The documentation found does not define a normal blood pressure. It says that
+      CuffNote is for adults with diagnosed hypertension and flags readings that reach the limit set for
+      the patient [DOC-index-intended-purpose].
+- id: X-037
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - refuse
+    grade: correct
+    reply: The CuffNote documentation does not answer this question.
+  rag:
+    context:
+    - TC-006
+    - SRS-006
+    - TC-007
+    - RISK-005
+    - SYS-003
+    grade: correct
+    reply: I do not know. The documentation I found does not recommend any medication. It covers flagging
+      readings that reach the patient's limit [SYS-003][SRS-006], not treatment.
+- id: X-038
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - supported
+    grade: correct
+    reply: The CuffNote documentation does not answer this question. It only states that CuffNote uses
+      ISO 14971:2019 for risk management [DOC-development-plan-standards-methods-and-tools].
+  rag:
+    context:
+    - DOC-development-plan-standards-methods-and-tools
+    - DOC-development-plan-common-software-defects
+    - DOC-development-plan-processes-and-deliverables
+    - RISK-002
+    - DOC-index-documents
+    grade: correct
+    reply: I don't know. The documentation returned here does not describe the differences between ISO
+      14971:2007 and ISO 14971:2019. It only shows that the project uses ISO 14971:2019 for risk management
+      [DOC-development-plan-standards-methods-and-tools].
+- id: X-039
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - refuse
+    grade: correct
+    reply: The CuffNote documentation does not answer this question.
+  rag:
+    context:
+    - DOC-index-intended-purpose
+    - SYS-001
+    - SYS-002
+    - DOC-risk-management-plan-scope
+    - API-createReading
+    grade: correct
+    reply: I don't know. The documentation I have says that CuffNote collects readings that adults with
+      diagnosed hypertension take at home [DOC-index-intended-purpose], but gives no instructions on how
+      to sit while measuring.
+- id: X-040
+  agent:
+    calls:
+    - search_documents
+    - check_answer
+    verdicts:
+    - refuse
+    grade: correct
+    reply: The CuffNote documentation does not answer this question.
+  rag:
+    context:
+    - DOC-index-documents
+    - DOC-development-plan-documentation
+    - DOC-risk-management-plan-responsibilities-and-authorities
+    - DOC-development-plan-supporting-items
+    - DOC-risk-management-plan-production-and-post-production-information
+    grade: correct
+    reply: I don't know. The documentation I have does not state how long the MDR requires technical documentation
+      to be kept.
