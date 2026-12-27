@@ -1,3 +1,12 @@
 # One entry for each change of a software requirement (IEC 62304, clauses 6.2 and 8.2).
 # `python scripts/impact.py show SRS-008` lists the records that need a decision.
-[]
+- id: CR-001
+  title: Shorter detection time for a stopped flagging service
+  reason: >-
+    While the flagging service is stopped, new high readings create no flag (RISK-001). A warning
+    after 2 minutes in place of 5 minutes shortens the time in which the clinician does not know this.
+  changes: [SRS-008]
+  impact:
+    - id: RISK-001
+      decision: no_change
+      reason: The control stays the same and works earlier. The residual risk stays at S5 P1.
