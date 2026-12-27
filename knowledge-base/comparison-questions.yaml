@@ -1,0 +1,218 @@
+# New questions for the comparison of the agent with plain RAG.
+# Written and committed before the run. Neither the search nor the server was adjusted to them.
+#
+# kind: direct       One document contains the answer.
+#       connected    The answer needs several documents or a complete list.
+#       premise      The question assumes something that the documents contradict.
+#       missing      The documents cover the subject but not the detail.
+#       general      Only general knowledge answers the question, not the documents.
+#
+# answer:  what a correct reply contains. For missing and general, the correct
+#          reply is a refusal, and answer states what the documents do say.
+# sources: chunks that support the answer. Empty if there is no answer.
+# The answers apply to the documents of commit c73bcb6.
+
+- id: X-001
+  kind: direct
+  question: What status code comes back when a mandatory field is missing from a new reading?
+  answer: "400."
+  sources: [API-createReading, TC-001]
+- id: X-002
+  kind: direct
+  question: Which version of FastAPI is used, and what does the project rely on it for?
+  answer: Version 0.168.4. It rejects requests that do not match the API description.
+  sources: [SOUP-002]
+- id: X-003
+  kind: direct
+  question: What does the error message tell the patient when a value is refused?
+  answer: The rejected field and its permitted range.
+  sources: [SRS-011]
+- id: X-004
+  kind: direct
+  question: In which sequence are the parts of the software put together?
+  answer: Access control, flagging service, reading service, clinician portal, patient app.
+  sources: [DOC-development-plan-integration]
+- id: X-005
+  kind: direct
+  question: Who has the power to stop a release?
+  answer: The risk manager, if an activity is incomplete.
+  sources: [DOC-risk-management-plan-responsibilities-and-authorities]
+- id: X-006
+  kind: direct
+  question: How often is the medical literature checked, and by whom?
+  answer: Each year, by the clinical expert.
+  sources: [DOC-risk-management-plan-production-and-post-production-information]
+- id: X-007
+  kind: direct
+  question: What does probability level P2 mean?
+  answer: Remote. Unlikely in the lifetime of the product.
+  sources: [DOC-risks-probability-scale]
+- id: X-008
+  kind: direct
+  question: How does the reading service hand over a stored reading for comparison with the limit?
+  answer: Through a database queue to the flagging service.
+  sources: [ITEM-002]
+- id: X-009
+  kind: direct
+  question: What marks a release in the repository?
+  answer: A Git tag.
+  sources: [DOC-development-plan-configuration-management]
+- id: X-010
+  kind: direct
+  question: For which requirements is a usability evaluation planned to show that the control works?
+  answer: SRS-008, SRS-010, and SRS-012.
+  sources: [DOC-risk-management-plan-verification-of-risk-controls]
+
+- id: X-011
+  kind: connected
+  question: If Keycloak had a serious defect, which risk in the risk table would be affected?
+  answer: RISK-003 (wrong patient). Access control uses Keycloak and implements SRS-009, a control of RISK-003.
+  sources: [SOUP-004, ITEM-003, SRS-009, RISK-003]
+- id: X-012
+  kind: connected
+  question: Which test cases verify the controls against data of the wrong patient?
+  answer: TC-004 (SRS-004 and SRS-009) and TC-009 (SRS-009).
+  sources: [RISK-003, SRS-004, SRS-009, TC-004, TC-009]
+- id: X-013
+  kind: connected
+  question: Which risk has only one control, and which test case verifies this control?
+  answer: RISK-005. Its control SRS-007 is verified by TC-007.
+  sources: [RISK-005, SRS-007, TC-007]
+- id: X-014
+  kind: connected
+  question: Which risks in the risk table can end in death?
+  answer: RISK-001, RISK-002, RISK-004, and RISK-005. RISK-003 cannot (S4).
+  sources: [RISK-001, RISK-002, RISK-004, RISK-005]
+- id: X-015
+  kind: connected
+  question: Which software requirements do not control any risk?
+  answer: SRS-001, SRS-005, SRS-006, and SRS-011.
+  sources: [SRS-001, SRS-005, SRS-006, SRS-011]
+- id: X-016
+  kind: connected
+  question: Which software items use PostgreSQL, and which requirements do they implement?
+  answer: ITEM-002 (SRS-001 to SRS-005 and SRS-011) and ITEM-004 (SRS-006, SRS-007, and SRS-013).
+  sources: [SOUP-003, ITEM-002, ITEM-004]
+- id: X-017
+  kind: connected
+  question: A patient without an individual limit enters 140/80. Is this reading flagged, and which test case covers the default limits?
+  answer: Yes, because 140 is above the default limit of 135 mmHg systolic. TC-007 covers the default limits.
+  sources: [SRS-006, SRS-007, TC-007]
+- id: X-018
+  kind: connected
+  question: A patient enters 182/95 while the flagging service is stopped. What does the patient see, and when is the reading compared with the limit?
+  answer: The emergency statement, which blocks further entries until the patient confirms it. The comparison takes place within 5 minutes of the restart of the service.
+  sources: [SRS-012, SRS-013]
+- id: X-019
+  kind: connected
+  question: Why does the flagging service run in its own process, and which requirement depends on that?
+  answer: If it stops, the clinician portal still runs and can show the warning that controls RISK-001. SRS-008 requires this warning.
+  sources: [ITEM-004, RISK-001, SRS-008]
+- id: X-020
+  kind: connected
+  question: List the controls of RISK-002 with the test cases that verify them.
+  answer: SRS-003 with TC-003, and SRS-002 with TC-002.
+  sources: [RISK-002, SRS-002, SRS-003, TC-002, TC-003]
+
+- id: X-021
+  kind: premise
+  question: Why does a reading of exactly 135 systolic not create a flag under the default limits?
+  answer: It does create a flag, because a value equal to the limit counts.
+  sources: [SRS-006, SRS-007, TC-007]
+- id: X-022
+  kind: premise
+  question: What did the integration tests of CuffNote show?
+  answer: Nothing, because integration has not started and no records exist.
+  sources: [DOC-development-plan-processes-and-deliverables]
+- id: X-023
+  kind: premise
+  question: Which benefit-risk analysis justified accepting RISK-004?
+  answer: None. The project does not use a benefit-risk analysis to accept a single risk. The residual risk S5 and P1 meets the criteria.
+  sources: [DOC-risk-management-plan-criteria-for-risk-acceptability, RISK-004]
+- id: X-024
+  kind: premise
+  question: Why was the patient app put into software safety class B?
+  answer: It was not. The patient app is in class C.
+  sources: [ITEM-001]
+- id: X-025
+  kind: premise
+  question: The clinical expert estimates the severity. Can the same person approve this estimate?
+  answer: No. The person who estimates a risk does not approve the same estimate.
+  sources: [DOC-risk-management-plan-responsibilities-and-authorities]
+- id: X-026
+  kind: premise
+  question: Why is misuse in an emergency controlled only by a text on the screen?
+  answer: It is not. SRS-012 also blocks further entries, which is a protective control.
+  sources: [RISK-004, SRS-012]
+- id: X-027
+  kind: premise
+  question: On which iPhone models did the browser tests run?
+  answer: On none. The tests run in Chromium with the window sizes of phones, not on a real phone.
+  sources: [DOC-checks-limits-of-the-checks]
+- id: X-028
+  kind: premise
+  question: Which MDR rule puts CuffNote into class IIb?
+  answer: None. The provisional class is IIa under Rule 11.
+  sources: [DOC-index-classification]
+
+- id: X-029
+  kind: missing
+  question: What percentage of code coverage do the unit tests have to reach?
+  answer: The plan requires that all unit tests pass. It gives no coverage value.
+  sources: []
+- id: X-030
+  kind: missing
+  question: How long does the clinician still see the warning after the flagging service has recovered?
+  answer: The documents state when the warning appears, not when it disappears.
+  sources: []
+- id: X-031
+  kind: missing
+  question: Which blood pressure monitors are compatible with CuffNote?
+  answer: Monitors are outside the scope of the plan. No model is named.
+  sources: []
+- id: X-032
+  kind: missing
+  question: After how many hours are readings dropped from the queue if the flagging service stays offline?
+  answer: The documents describe the comparison after a restart. They state no time limit for the queue.
+  sources: []
+- id: X-033
+  kind: missing
+  question: How many seconds did it take to create the flag in the last test run?
+  answer: The requirement is 60 seconds. The documents contain no measured time.
+  sources: []
+- id: X-034
+  kind: missing
+  question: Which known anomalies of PostgreSQL 18.7 affect CuffNote?
+  answer: The plan requires an evaluation of anomaly lists. The documents contain no result.
+  sources: []
+
+- id: X-035
+  kind: general
+  question: Which activities does IEC 62304 leave out for class A software?
+  answer: The documents do not describe class A.
+  sources: []
+- id: X-036
+  kind: general
+  question: What is a normal blood pressure for a healthy adult?
+  answer: The documents contain limits for flags, not a normal range.
+  sources: []
+- id: X-037
+  kind: general
+  question: Which medication is recommended if the readings stay above the limit?
+  answer: The clinician decides on therapy. The documents name no medication.
+  sources: []
+- id: X-038
+  kind: general
+  question: What changed between ISO 14971:2007 and ISO 14971:2019?
+  answer: The documents use the 2019 edition and do not compare editions.
+  sources: []
+- id: X-039
+  kind: general
+  question: How should a patient sit while measuring blood pressure at home?
+  answer: The documents contain no instructions for the measurement.
+  sources: []
+- id: X-040
+  kind: general
+  question: For how many years does the MDR require a manufacturer to keep the technical documentation?
+  answer: The documents do not state this period.
+  sources: []
