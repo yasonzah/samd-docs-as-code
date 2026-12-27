@@ -1,7 +1,7 @@
 """ITEM-005 Clinician portal: warning about a stopped flagging service."""
 from datetime import datetime, timedelta
 
-HEARTBEAT_LIMIT = timedelta(minutes=5)
+HEARTBEAT_LIMIT = timedelta(minutes=2)
 WARNING = "The flagging service is not running. New high readings have no flag."
 
 

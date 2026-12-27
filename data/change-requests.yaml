@@ -1,3 +1,38 @@
 # One entry for each change of a software requirement (IEC 62304, clauses 6.2 and 8.2).
 # `python scripts/impact.py show SRS-008` lists the records that need a decision.
-[]
+- id: CR-001
+  title: Shorter detection time for a stopped flagging service
+  reason: >-
+    While the flagging service is stopped, new high readings create no flag (RISK-001). A warning
+    after 2 minutes in place of 5 minutes shortens the time in which the clinician does not know this.
+    The service writes a heartbeat every 30 seconds, so 2 minutes are four missed heartbeats. A
+    shorter time can cause warnings after a short delay, and frequent warnings can be ignored.
+  changes: [SRS-008]
+  impact:
+    - id: SYS-003
+      decision: no_change
+      reason: The system requirement names no detection time.
+    - id: RISK-001
+      decision: no_change
+      reason: The control stays the same and works earlier. The residual risk stays at S5 P1.
+    - id: ITEM-004
+      decision: no_change
+      reason: The flagging service writes a heartbeat every 30 seconds, which is shorter than 2 minutes.
+    - id: ITEM-005
+      decision: updated
+      reason: The clinician portal shows the warning after 2 minutes.
+    - id: API-getFlaggingStatus
+      decision: updated
+      reason: The description names the new time. The response has the same fields.
+    - id: TC-008
+      decision: updated
+      reason: The test checks that no warning appears after 119 seconds and that it appears after 120 seconds.
+    - id: Q-013
+      decision: updated
+      reason: The reference answer names the new time.
+    - id: DOC-development-plan
+      decision: no_change
+      reason: The plan names SRS-008 as a prevention for lost messages, but no detection time.
+    - id: DOC-risk-management-plan
+      decision: updated
+      reason: The plan covers version 0.2. The verification of SRS-008 stays the same.

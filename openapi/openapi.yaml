@@ -122,7 +122,7 @@ paths:
       summary: Get the status of the flagging service
       description: >-
         Returns the time of the last heartbeat. The clinician portal shows a warning
-        if the heartbeat is older than 5 minutes.
+        if the heartbeat is older than 2 minutes.
       x-requirements: [SRS-008]
       responses:
         '200':

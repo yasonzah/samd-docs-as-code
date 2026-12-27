@@ -4,7 +4,7 @@ This plan covers risk management for CuffNote (ISO 14971:2019, clause 4.4). Cuff
 
 ## Scope
 
-The plan covers version 0.1 of CuffNote: the patient app, the services, and the clinician portal. Blood pressure monitors are outside the scope, but wrong values from a monitor are analyzed as foreseeable input. The [overview page](index.md) states the intended purpose.
+The plan covers version 0.2 of CuffNote: the patient app, the services, and the clinician portal. Blood pressure monitors are outside the scope, but wrong values from a monitor are analyzed as foreseeable input. The [overview page](index.md) states the intended purpose.
 
 | Life cycle phase | Risk management activity |
 | --- | --- |
