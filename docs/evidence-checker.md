@@ -37,6 +37,8 @@ To use another tool, send it the output of `python scripts/evidence.py prompt`, 
 
 The first six findings come from Claude Opus 5.6 on 2026-12-27. Claude worked in a Claude Code session, which also wrote the checker, and used the `import` command. The `review` command has not run against the real API. Its tests replace the API with a fixed answer.
 
+The owner of the repository accepted all six findings on 2026-12-28. They stay in the list of open points until a change closes them.
+
 ## Limits of the checker
 
 - An exact quote shows that the source contains the text. It does not show that the finding is correct.

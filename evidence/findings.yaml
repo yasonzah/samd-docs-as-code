@@ -16,7 +16,10 @@
     quote: Flagging service stopped for
   proposed_by: Claude Opus 5.6 in a Claude Code session
   proposed_on: '2026-12-27'
-  decision: open
+  decision: accepted
+  decided_by: yasonzah
+  decided_on: '2026-12-28'
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-002
   title: The warning reaches only a clinician who opens the portal
   statement: SRS-008 shows the warning in the portal. No requirement notifies a person if nobody opens
@@ -33,7 +36,10 @@
       deterioration
   proposed_by: Claude Opus 5.6 in a Claude Code session
   proposed_on: '2026-12-27'
-  decision: open
+  decision: accepted
+  decided_by: yasonzah
+  decided_on: '2026-12-28'
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-003
   title: No risk for a limit that is set too high
   statement: RISK-005 covers a missing limit only. The service accepts the same range for a limit as for
@@ -49,7 +55,10 @@
     quote: High readings create no flag.
   proposed_by: Claude Opus 5.6 in a Claude Code session
   proposed_on: '2026-12-27'
-  decision: open
+  decision: accepted
+  decided_by: yasonzah
+  decided_on: '2026-12-28'
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-004
   title: No requirement or risk for a reading that is lost without a connection
   statement: The entry screen reports that a reading is not saved if the service cannot be reached. No
@@ -64,7 +73,10 @@
     quote: The system shall accept blood pressure readings that a patient takes at home.
   proposed_by: Claude Opus 5.6 in a Claude Code session
   proposed_on: '2026-12-27'
-  decision: open
+  decision: accepted
+  decided_by: yasonzah
+  decided_on: '2026-12-28'
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-005
   title: No check of a measurement time in the future
   statement: SRS-001 requires a measurement time but no permitted range. A wrong clock on the phone can
@@ -77,7 +89,10 @@
     quote: in descending order of measurement time
   proposed_by: Claude Opus 5.6 in a Claude Code session
   proposed_on: '2026-12-27'
-  decision: open
+  decision: accepted
+  decided_by: yasonzah
+  decided_on: '2026-12-28'
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-006
   title: No minimum requirements for phones, browsers, and networks
   statement: The documents name supported operating systems without versions. They state no minimum requirements
@@ -92,4 +107,7 @@
     quote: A supported version of iOS or Android.
   proposed_by: Claude Opus 5.6 in a Claude Code session
   proposed_on: '2026-12-27'
-  decision: open
+  decision: accepted
+  decided_by: yasonzah
+  decided_on: '2026-12-28'
+  reason: The gap is real. No change corrects it yet.
