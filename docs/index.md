@@ -2,6 +2,21 @@
 
 CuffNote is a fictional medical device. This site is a training project that shows how to manage medical device documentation as code. Do not use it for patient care or as evidence of conformity.
 
+## A requirement change in 2 minutes
+
+<video controls preload="none" playsinline poster="images/change-control-video.jpg" style="width: 100%" aria-label="Video about a requirement change, with text on the screen and no sound">
+  <source src="videos/change-control.mp4" type="video/mp4">
+</video>
+
+The video has text on the screen and no sound. It shows how the change of SRS-008 from 5 to 2 minutes moves through the repository:
+
+1. `scripts/impact.py` lists nine affected records.
+2. [Pull request 15](https://github.com/yasonzah/samd-docs-as-code/pull/15) changes the requirement only. All 44 tests pass, but the change control fails, and the rule for `main` blocks the merge.
+3. [Pull request 16](https://github.com/yasonzah/samd-docs-as-code/pull/16) contains a decision for each affected record. The check passes.
+4. The workflow collects the release evidence. A person decides about the release.
+
+The page [Change control](change-control.md) describes the steps and the limits.
+
 ## Intended purpose
 
 CuffNote collects blood pressure readings that adults with diagnosed hypertension take at home. It shows the readings to the assigned clinician and flags those that reach the limit set for the patient. The clinician uses this information to decide on therapy. CuffNote is not intended for emergencies or for continuous monitoring.
