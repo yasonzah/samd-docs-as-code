@@ -86,6 +86,10 @@ To repeat the demonstration, change `>=` to `>` in `cuffnote/flagging.py` and ru
 
 ## A change of a requirement
 
+[![Video: one requirement changes, what else changes with it?](docs/images/change-control-video.jpg)](https://yasonzah.github.io/samd-docs-as-code/#a-requirement-change-in-2-minutes)
+
+The [video on the documentation site](https://yasonzah.github.io/samd-docs-as-code/#a-requirement-change-in-2-minutes) shows this change in 2 minutes, without sound.
+
 The clinician sees a warning if the flagging service stops. A change request shortens the detection time in SRS-008 from 5 to 2 minutes. Two pull requests show the same change:
 
 | Pull request | Content | Tests of CuffNote | Change control |
