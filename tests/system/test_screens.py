@@ -71,7 +71,7 @@ def test_warning_if_the_flagging_service_is_stopped(system):
     assert portal.warning() is None
 
     system.flagging_runs = False
-    system.advance(299)
+    system.advance(119)
     assert portal.warning() is None
     system.advance(1)
     assert "flagging service is not running" in portal.warning()

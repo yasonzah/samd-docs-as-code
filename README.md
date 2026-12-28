@@ -84,6 +84,24 @@ The third row is the reason for the traceability check. All remaining tests pass
 
 To repeat the demonstration, change `>=` to `>` in `cuffnote/flagging.py` and run `make test`.
 
+## A change of a requirement
+
+The clinician sees a warning if the flagging service stops. A change request shortens the detection time in SRS-008 from 5 to 2 minutes. Two pull requests show the same change:
+
+| Pull request | Content | Tests of CuffNote | Change control |
+| --- | --- | --- | --- |
+| [Incomplete](https://github.com/yasonzah/samd-docs-as-code/pull/15) | Only the requirement changes | 44 passed | Failed |
+| [Complete](https://github.com/yasonzah/samd-docs-as-code/pull/16) | The code, the API description, the test, and the reference answer change too, and each affected record has a decision | 44 passed | Passed |
+
+In the first pull request, the code and its test agree on the old value, so all tests pass. The change control finds the difference:
+
+```text
+[impact] CR-001 has no decision for TC-008, which depends on SRS-008
+[stale] ITEM-005 still contains the old value of SRS-008: 5 minutes
+```
+
+Each workflow run also collects the [release evidence](docs/change-control.md#release-evidence): version, commit, SBOM, test results, traceability, and open points.
+
 ## Entry screen
 
 ![Entry screen with an error message for a systolic value of 49, and with the emergency statement after a reading of 185/95](docs/images/entry-screen.png)

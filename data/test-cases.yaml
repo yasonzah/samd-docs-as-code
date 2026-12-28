@@ -6,7 +6,7 @@
 - {id: TC-005, title: Order of readings with unordered input, verifies: [SRS-005], method: automated, expected: The newest measurement time comes first.}
 - {id: TC-006, title: Flag at the limit and one unit below the limit, verifies: [SRS-006], method: automated, expected: A flag appears within 60 seconds at the limit. No flag appears one unit below it.}
 - {id: TC-007, title: Default limits for a patient without a limit, verifies: [SRS-007], method: automated, expected: A reading of 135/70 mmHg creates a flag.}
-- {id: TC-008, title: Flagging service stopped for 5 minutes, verifies: [SRS-008], method: automated, expected: The clinician sees the warning.}
+- {id: TC-008, title: Flagging service stopped for 2 minutes, verifies: [SRS-008], method: automated, expected: The clinician sees the warning.}
 - {id: TC-009, title: Clinician without assignment requests readings, verifies: [SRS-009], method: automated, expected: The API returns 403.}
 - {id: TC-010, title: Emergency statement on the entry screens, verifies: [SRS-010], method: automated, expected: The exact statement is visible without scrolling.}
 - {id: TC-011, title: Emergency statement at 180/70 mmHg and 130/120 mmHg, verifies: [SRS-012], method: automated, expected: The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg.}

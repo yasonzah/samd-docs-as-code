@@ -86,9 +86,9 @@
 - id: Q-013
   audience: support
   question: What does the doctor see when alerts stop working?
-  answer: A warning, if the flagging service has recorded no heartbeat for 5 minutes.
+  answer: A warning, if the flagging service has recorded no heartbeat for 2 minutes.
   sources: [SRS-008]
-  facts: [warning, 5 minutes]
+  facts: [warning, 2 minutes]
 - id: Q-014
   audience: support
   question: Are readings lost if they arrive during an outage of the flagging service?

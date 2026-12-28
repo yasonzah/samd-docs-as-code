@@ -49,7 +49,7 @@ The tests in `tests/system/` execute each automated test case on the demonstrati
 | TC-005 | Order of readings with unordered input | Automated | The newest measurement time comes first. |
 | TC-006 | Flag at the limit and one unit below the limit | Automated | A flag appears within 60 seconds at the limit. No flag appears one unit below it. |
 | TC-007 | Default limits for a patient without a limit | Automated | A reading of 135/70 mmHg creates a flag. |
-| TC-008 | Flagging service stopped for 5 minutes | Automated | The clinician sees the warning. |
+| TC-008 | Flagging service stopped for 2 minutes | Automated | The clinician sees the warning. |
 | TC-009 | Clinician without assignment requests readings | Automated | The API returns 403. |
 | TC-010 | Emergency statement on the entry screens | Automated | The exact statement is visible without scrolling. |
 | TC-011 | Emergency statement at 180/70 mmHg and 130/120 mmHg | Automated | The statement appears and blocks further entries until the patient confirms it. Nothing appears at 179/119 mmHg. |
