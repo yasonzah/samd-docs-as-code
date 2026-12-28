@@ -17,8 +17,8 @@ The plan covers version 0.2 of CuffNote: the patient app, the services, and the 
 
 | Role | Responsibility | Authority |
 | --- | --- | --- |
-| Risk manager | Maintains this plan and the [risk table](generated/risks.md) | Stops a release if an activity is incomplete |
-| Clinical expert | Estimates severity and the probability of harm | Approves the estimates |
+| Risk manager | Maintains this plan and the [risk table](generated/risks.md) | Approves the estimates and stops a release if an activity is incomplete |
+| Clinical expert | Estimates severity and the probability of harm | Confirms that the benefit outweighs the overall residual risk |
 | Development lead | Identifies software causes and implements controls | Approves the technical feasibility of controls |
 | Head of the manufacturer | Defines the policy for acceptable risk | Accepts the overall residual risk |
 
