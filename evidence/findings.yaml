@@ -19,7 +19,7 @@
   decision: accepted
   decided_by: yasonzah
   decided_on: '2026-12-28'
-  reason: The gap is real. The correction is planned and not done yet.
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-002
   title: The warning reaches only a clinician who opens the portal
   statement: SRS-008 shows the warning in the portal. No requirement notifies a person if nobody opens
@@ -39,7 +39,7 @@
   decision: accepted
   decided_by: yasonzah
   decided_on: '2026-12-28'
-  reason: The gap is real. The correction is planned and not done yet.
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-003
   title: No risk for a limit that is set too high
   statement: RISK-005 covers a missing limit only. The service accepts the same range for a limit as for
@@ -58,7 +58,7 @@
   decision: accepted
   decided_by: yasonzah
   decided_on: '2026-12-28'
-  reason: The gap is real. The correction is planned and not done yet.
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-004
   title: No requirement or risk for a reading that is lost without a connection
   statement: The entry screen reports that a reading is not saved if the service cannot be reached. No
@@ -76,7 +76,7 @@
   decision: accepted
   decided_by: yasonzah
   decided_on: '2026-12-28'
-  reason: The gap is real. The correction is planned and not done yet.
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-005
   title: No check of a measurement time in the future
   statement: SRS-001 requires a measurement time but no permitted range. A wrong clock on the phone can
@@ -92,7 +92,7 @@
   decision: accepted
   decided_by: yasonzah
   decided_on: '2026-12-28'
-  reason: The gap is real. The correction is planned and not done yet.
+  reason: The gap is real. No change corrects it yet.
 - id: GAP-006
   title: No minimum requirements for phones, browsers, and networks
   statement: The documents name supported operating systems without versions. They state no minimum requirements
@@ -110,4 +110,4 @@
   decision: accepted
   decided_by: yasonzah
   decided_on: '2026-12-28'
-  reason: The gap is real. The correction is planned and not done yet.
+  reason: The gap is real. No change corrects it yet.
